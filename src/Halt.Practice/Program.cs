@@ -1,4 +1,4 @@
-using Makbah.Practice;
+using Halt.Practice;
 
 // A harmless stand-in for ransomware. It works in one fixed folder, on files it made itself, and keeps the key.
 string cmd = args.FirstOrDefault() ?? "help";
@@ -26,7 +26,7 @@ try
                 folder.Lock(item, style);
                 if (delay > 0) Thread.Sleep(delay);
             }
-            Console.WriteLine("Finished locking the practice files. Undo with: makbah-practice undo");
+            Console.WriteLine("Finished locking the practice files. Undo with: halt-practice undo");
             return 0;
         case "undo":
             var f = PracticeFolder.Open();
@@ -43,7 +43,7 @@ try
             return 0;
         default:
             Console.WriteLine($"""
-                makbah-practice: locks made-up files so Makbah has something harmless to stop.
+                halt-practice: locks made-up files so HALT has something harmless to stop.
 
                   create [--files 160]                             make the practice folder
                   lock [--style inplace|copy|edges] [--delay ms]   lock the practice files

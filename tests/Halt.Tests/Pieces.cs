@@ -1,13 +1,13 @@
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Text;
-using Makbah.Practice;
+using Halt.Practice;
 
-namespace Makbah.Tests;
+namespace Halt.Tests;
 
 public sealed class TempFolder : IDisposable
 {
-    public string Path { get; } = Directory.CreateTempSubdirectory("makbah-test-").FullName;
+    public string Path { get; } = Directory.CreateTempSubdirectory("halt-test-").FullName;
     public string File(string name, byte[] bytes) { string p = System.IO.Path.Combine(Path, name); System.IO.File.WriteAllBytes(p, bytes); return p; }
     public string File(string name, string text) => File(name, Encoding.UTF8.GetBytes(text));
     public void Dispose() => Directory.Delete(Path, true);
@@ -44,7 +44,7 @@ public class ShapeTests
         var m = new MemoryStream(); using (var g = new GZipStream(m, CompressionMode.Compress, true)) g.Write(Sample(".txt"));
         Assert.False(Of(Sample(".txt")).TurnedInto(Of(m.ToArray()), true));
     }
-    [Fact] public void Arabic_text_is_text() => Assert.Equal(Kind.Text, Of(Encoding.UTF8.GetBytes(string.Concat(Enumerable.Repeat("مكبح يحمي الملفات. ", 400)))).Kind);
+    [Fact] public void Arabic_text_is_text() => Assert.Equal(Kind.Text, Of(Encoding.UTF8.GetBytes(string.Concat(Enumerable.Repeat("برنامج يحمي الملفات. ", 400)))).Kind);
     [Fact] public void Half_written_text_is_not_locked() { var b = Sample(".txt"); Assert.False(Of(b).TurnedInto(Of(b[..(b.Length / 2)]), false)); }
 
     [Fact] public void Known_miss_zip_file_scrambled_only_in_the_middle()

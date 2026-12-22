@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using Makbah.Practice;
+using Halt.Practice;
 
-namespace Makbah.Bench;
+namespace Halt.Bench;
 
 /// <summary>Ordinary heavy work, done by real programs inside a watched folder. None of it may be paused.</summary>
 static class Normal

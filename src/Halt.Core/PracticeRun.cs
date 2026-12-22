@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using Makbah.Practice;
+using Halt.Practice;
 
-namespace Makbah;
+namespace Halt;
 
 /// <summary>
 /// One full rehearsal: make practice files, start the guard, start the practice locker, see what happens.
@@ -12,7 +12,10 @@ public static class PracticeRun
     public sealed record Result(int Files, int LockedBeforePause, double? MsToPause, int IntactWhilePaused, int IntactAtEnd, int IntactAfterAsking, int Paused,
         List<string> Verdicts, int Knocks, List<RunLog.Line> Lines, List<string> Names, long Bytes);
 
-    public static string LockerExe => Path.Combine(AppContext.BaseDirectory, "makbah-practice.exe");
+    public const string LockerName = "halt-practice.exe";
+    /// <summary>Has the locker itself been paused?</summary>
+    public static bool Caught(Guard g) => g.Paused.Any(p => p.Name == LockerName);
+    public static string LockerExe => Path.Combine(AppContext.BaseDirectory, LockerName);
 
     public static Process StartLocker(params string[] args)
     {
@@ -30,7 +33,7 @@ public static class PracticeRun
         var log = new RunLog();
         using var guard = new Guard(practice.Files, vault, brake ?? Brake.OnlyStartedBy(Environment.ProcessId), options, log);
         using var braked = new ManualResetEventSlim();
-        guard.Braked += _ => braked.Set();
+        guard.Braked += p => { if (p.Name == LockerName) braked.Set(); };
         Thread.Sleep(300);
         if (attack != null) attack(guard, practice);
         else
@@ -43,7 +46,8 @@ public static class PracticeRun
         // A pause may have been decided just as the locker finished; give the restore a moment.
         if (guard.Paused.Count > 0) braked.Wait(5000); else Thread.Sleep(300);
         var begun = practice.LockTimes();
-        var pause = log.Lines.FirstOrDefault(l => l.What == "paused")?.Utc;
+        // Pausing somebody else is a mistake, not a success, so only the locker counts here.
+        var pause = log.Lines.FirstOrDefault(l => l.What == "paused" && l.Who!.StartsWith(LockerName))?.Utc;
         int before = pause is { } t ? begun.Count(b => b <= t) : begun.Count;
         guard.DropDoors();
         int intactPaused = practice.CountIntact();

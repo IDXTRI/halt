@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Makbah: what happened</title>
+<title>HALT: what happened</title>
 <style>
 :root{
   --oat:#f6efe3; --paper:#fffaf1; --paper-2:#f0e6d5; --line:#e2d4bd; --cocoa:#3d2b1f; --cocoa-soft:#6d5645;
@@ -54,7 +54,7 @@ input[type=range]{flex:1;accent-color:var(--honey-deep);height:28px;min-width:0}
 </head>
 <body>
 <div class="wrap">
-  <header><div class="brand">Makbah<span lang="ar">مكبح</span></div><button id="lang" lang="ar">العربية</button></header>
+  <header><div class="brand">HALT<span>Halts A Locking Threat</span></div><button id="lang" lang="ar">العربية</button></header>
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
   <section class="stage" id="stage">
@@ -81,13 +81,13 @@ const T = {
     lead:"This is a rehearsal with made-up files. Below is the real recording, slowed down so you can see it.", slow:"real time, played slowly",
     wait:"All files are fine.", lock:n=>`Something is locking files. ${n} so far.`, stop:"Stopped. The program is frozen where it stood.", back:n=>`Putting files back. ${n} done.`, done:"Everything is back as it was.",
     play:"Play again", going:"Playing", facts:["Reached before the brake","Time to stop it","Files intact now","Program"], of:(a,b)=>`${a} of ${b}`, ms:n=>`${n} ms`, bar:"Move through the recording",
-    note:"Honey-coloured files were locked and then restored from safe copies made beforehand. When Makbah watches a real folder it also keeps the locked versions, in case stopping the program was a mistake." },
+    note:"Honey-coloured files were locked and then restored from safe copies made beforehand. When HALT watches a real folder it also keeps the locked versions, in case stopping the program was a mistake." },
   ar: { dir:"rtl", other:"English", title:(n,ms)=>["قفل برنامجٌ ",`${files(n)} خلال ${ms} مللي ثانية.`," ثم أُوقف، وعادت كل الملفات."], miss:["هذه المرة ","لم يتوقف"," البرنامج."],
     partly:(n,ms,b,a)=>[`قفل برنامجٌ ${files(n)} خلال ${ms} مللي ثانية ثم أُوقف. `,`${b} من ${a}`," ملفًا سليمة الآن."],
     lead:"هذه تجربة على ملفات مصنوعة للاختبار. في الأسفل التسجيل الحقيقي، مُبطّأً لتتمكن من رؤيته.", slow:"الوقت الحقيقي، بعرض بطيء",
     wait:"كل الملفات بخير.", lock:n=>`برنامجٌ ما يقفل الملفات. العدد حتى الآن ${n}.`, stop:"توقّف. البرنامج مجمّد في مكانه.", back:n=>`نعيد الملفات. عاد منها ${n}.`, done:"عاد كل شيء كما كان.",
-    play:"أعد العرض", going:"يعمل الآن", facts:["وصل إليها قبل المكبح","زمن الإيقاف","ملفات سليمة الآن","البرنامج"], of:(a,b)=>`${a} من ${b}`, ms:n=>`${n} مللي ثانية`, bar:"تنقّل داخل التسجيل",
-    note:"الملفات بلون العسل قُفلت ثم أُعيدت من نسخ آمنة حُفظت مسبقًا. وعند مراقبة مجلد حقيقي يحتفظ مكبح بالنسخ المقفلة أيضًا، تحسّبًا لو كان الإيقاف خطأً." } };
+    play:"أعد العرض", going:"يعمل الآن", facts:["وصل إليها قبل الإيقاف","زمن الإيقاف","ملفات سليمة الآن","البرنامج"], of:(a,b)=>`${a} من ${b}`, ms:n=>`${n} مللي ثانية`, bar:"تنقّل داخل التسجيل",
+    note:"الملفات بلون العسل قُفلت ثم أُعيدت من نسخ آمنة حُفظت مسبقًا. وعند مراقبة مجلد حقيقي يحتفظ HALT بالنسخ المقفلة أيضًا، تحسّبًا لو كان الإيقاف خطأً." } };
 let lang = "en", t = T.en;
 const num = v => lang === "ar" ? String(v).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(v);
 

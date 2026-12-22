@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 
-namespace Makbah.Practice;
+namespace Halt.Practice;
 
 /// <summary>Made-up files. The same index always gives the same bytes, so a file can be rebuilt from nothing.</summary>
 public static class SampleFiles

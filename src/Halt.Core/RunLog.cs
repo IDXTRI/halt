@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Makbah;
+namespace Halt;
 
 /// <summary>What happened, in order, with real times. The report page replays exactly this list.</summary>
 public sealed class RunLog

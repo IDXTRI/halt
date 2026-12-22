@@ -3,62 +3,62 @@
     "test": "without the guard",
     "files": 160,
     "locked": 160,
-    "msFirstToLast": 149.8
+    "msFirstToLast": 143.6
   },
   {
     "test": "inplace",
     "run": 1,
     "files": 160,
-    "lockedBeforePause": 22,
-    "msToPause": 87.6,
+    "lockedBeforePause": 26,
+    "msToPause": 97.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "inplace",
     "run": 2,
     "files": 160,
-    "lockedBeforePause": 15,
-    "msToPause": 66.2,
+    "lockedBeforePause": 17,
+    "msToPause": 62.8,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "inplace",
     "run": 3,
     "files": 160,
-    "lockedBeforePause": 9,
-    "msToPause": 56.6,
+    "lockedBeforePause": 17,
+    "msToPause": 82.2,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "inplace",
     "run": 4,
     "files": 160,
-    "lockedBeforePause": 8,
-    "msToPause": 47.9,
+    "lockedBeforePause": 16,
+    "msToPause": 59.8,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
@@ -66,69 +66,69 @@
     "run": 5,
     "files": 160,
     "lockedBeforePause": 17,
-    "msToPause": 53.7,
+    "msToPause": 77.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "inplace",
     "run": 6,
     "files": 160,
-    "lockedBeforePause": 16,
-    "msToPause": 62.8,
+    "lockedBeforePause": 14,
+    "msToPause": 64.9,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "inplace",
     "run": 7,
     "files": 160,
-    "lockedBeforePause": 8,
-    "msToPause": 65.5,
+    "lockedBeforePause": 17,
+    "msToPause": 60.8,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "inplace",
     "run": 8,
     "files": 160,
-    "lockedBeforePause": 8,
-    "msToPause": 51.5,
+    "lockedBeforePause": 17,
+    "msToPause": 63.6,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "inplace",
     "run": 9,
     "files": 160,
-    "lockedBeforePause": 9,
-    "msToPause": 41.5,
+    "lockedBeforePause": 10,
+    "msToPause": 58.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
@@ -136,209 +136,209 @@
     "run": 10,
     "files": 160,
     "lockedBeforePause": 16,
-    "msToPause": 63.4,
+    "msToPause": 72.2,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 1,
     "files": 160,
-    "lockedBeforePause": 10,
+    "lockedBeforePause": 12,
     "msToPause": 52.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 2,
     "files": 160,
-    "lockedBeforePause": 5,
-    "msToPause": 52.4,
+    "lockedBeforePause": 12,
+    "msToPause": 53.8,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 3,
     "files": 160,
-    "lockedBeforePause": 14,
-    "msToPause": 82,
+    "lockedBeforePause": 10,
+    "msToPause": 50.4,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 4,
     "files": 160,
-    "lockedBeforePause": 5,
-    "msToPause": 50.8,
+    "lockedBeforePause": 11,
+    "msToPause": 52.2,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 5,
     "files": 160,
-    "lockedBeforePause": 11,
-    "msToPause": 51.5,
+    "lockedBeforePause": 6,
+    "msToPause": 54.8,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 6,
     "files": 160,
-    "lockedBeforePause": 10,
-    "msToPause": 46,
+    "lockedBeforePause": 14,
+    "msToPause": 71.3,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 7,
     "files": 160,
-    "lockedBeforePause": 10,
-    "msToPause": 52.3,
+    "lockedBeforePause": 11,
+    "msToPause": 58.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 8,
     "files": 160,
-    "lockedBeforePause": 12,
-    "msToPause": 49.8,
+    "lockedBeforePause": 6,
+    "msToPause": 68.4,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 9,
     "files": 160,
-    "lockedBeforePause": 15,
-    "msToPause": 78.1,
+    "lockedBeforePause": 11,
+    "msToPause": 65.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "copy",
     "run": 10,
     "files": 160,
-    "lockedBeforePause": 13,
-    "msToPause": 72.7,
+    "lockedBeforePause": 37,
+    "msToPause": 132.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 1,
     "files": 160,
-    "lockedBeforePause": 8,
-    "msToPause": 65.9,
+    "lockedBeforePause": 13,
+    "msToPause": 189,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 2,
     "files": 160,
-    "lockedBeforePause": 8,
-    "msToPause": 70.6,
+    "lockedBeforePause": 26,
+    "msToPause": 388.2,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 3,
     "files": 160,
-    "lockedBeforePause": 11,
-    "msToPause": 92.7,
+    "lockedBeforePause": 13,
+    "msToPause": 1010.6,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 4,
     "files": 160,
-    "lockedBeforePause": 11,
-    "msToPause": 78.1,
+    "lockedBeforePause": 12,
+    "msToPause": 161.8,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
@@ -346,27 +346,27 @@
     "run": 5,
     "files": 160,
     "lockedBeforePause": 12,
-    "msToPause": 83.1,
+    "msToPause": 131.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 6,
     "files": 160,
-    "lockedBeforePause": 11,
-    "msToPause": 95.1,
+    "lockedBeforePause": 13,
+    "msToPause": 138.2,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
@@ -374,55 +374,55 @@
     "run": 7,
     "files": 160,
     "lockedBeforePause": 11,
-    "msToPause": 66,
+    "msToPause": 144.9,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 8,
     "files": 160,
-    "lockedBeforePause": 11,
-    "msToPause": 106.3,
+    "lockedBeforePause": 13,
+    "msToPause": 102.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 9,
     "files": 160,
-    "lockedBeforePause": 27,
-    "msToPause": 123.7,
+    "lockedBeforePause": 11,
+    "msToPause": 94.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   },
   {
     "test": "edges",
     "run": 10,
     "files": 160,
-    "lockedBeforePause": 8,
-    "msToPause": 75,
+    "lockedBeforePause": 12,
+    "msToPause": 93.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
     "intactAfterAsking": 160,
     "accused": [
-      "makbah-practice.exe"
+      "halt-practice.exe"
     ]
   }
 ]

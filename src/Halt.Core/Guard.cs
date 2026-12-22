@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 
-namespace Makbah;
+namespace Halt;
 
 public sealed record GuardOptions
 {
@@ -9,6 +9,8 @@ public sealed record GuardOptions
     public int LockedNeeded { get; init; } = 3;
     /// <summary>Of those, how many the same program must have been seen opening just before they were locked.</summary>
     public int WitnessedNeeded { get; init; } = 2;
+    /// <summary>The same, when other programs were seen at the doors too.</summary>
+    public int WitnessedWhenBusy { get; init; } = 5;
     /// <summary>How long an alarm lasts after the last locked file. Slower locking than this is only reported.</summary>
     public TimeSpan AlarmLasts { get; init; } = TimeSpan.FromMinutes(2);
     /// <summary>The longest a program may wait at a door.</summary>
@@ -29,6 +31,7 @@ public sealed class Guard : IDisposable
     sealed class Visit(string path, Who who, string group)
     {
         public readonly string Path = path; public readonly Who Who = who; public readonly string Group = group;
+        public readonly long At = Environment.TickCount64;
         public volatile bool Locked;
     }
 
@@ -40,7 +43,8 @@ public sealed class Guard : IDisposable
     readonly Dictionary<string, long> _missing = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, long> _strangers = new(StringComparer.OrdinalIgnoreCase);
     readonly HashSet<string> _locked = new(StringComparer.OrdinalIgnoreCase);
-    readonly Dictionary<string, List<Visit>> _lastVisit = new(StringComparer.OrdinalIgnoreCase);
+    readonly HashSet<string> _hadDoor = new(StringComparer.OrdinalIgnoreCase); // healthy files that got a door during this alarm
+    const long Recent = 5000; // a visit this many ms before a file was locked may be the reason
     readonly List<Visit> _visits = [];
     readonly Dictionary<Who, ulong> _writtenAtFirstVisit = [];
     readonly HashSet<string> _guiltyGroups = [];
@@ -98,7 +102,7 @@ public sealed class Guard : IDisposable
         _o = options ?? new(); _brake = brake; Log = log ?? new();
         Folder = WatchRules.Check(folder, vault, _o.MaxFiles, _o.MaxBytes);
         Vault = new Vault(vault);
-        _doors = new Doors(Knock);
+        _doors = new Doors(Knock, path => PutBack(path, 0));
         Native.timeBeginPeriod(1); // otherwise a 1 ms wait takes about 15 ms
         foreach (var f in WatchRules.Files(Folder)) Vault.Capture(f.FullName);
         _watcher = new FileSystemWatcher(Folder) { IncludeSubdirectories = true, InternalBufferSize = 64 << 10, NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite | NotifyFilters.Size };
@@ -107,7 +111,7 @@ public sealed class Guard : IDisposable
         _watcher.Deleted += (_, e) => Queue(() => Gone(e.FullPath));
         _watcher.Renamed += (_, e) => Queue(() => Renamed(e.OldFullPath, e.FullPath));
         _watcher.Error += (_, _) => { Log.Add("events-lost"); Queue(LookAtEverything); };
-        _workers = [.. Enumerable.Range(0, 4).Select(i => new Thread(Work) { IsBackground = true, Name = $"makbah-{i}" })];
+        _workers = [.. Enumerable.Range(0, 4).Select(i => new Thread(Work) { IsBackground = true, Name = $"halt-{i}" })];
         foreach (var t in _workers) t.Start();
         _watcher.EnableRaisingEvents = true;
         _tick = new Timer(_ => Tick(), null, 200, 200);
@@ -212,7 +216,9 @@ public sealed class Guard : IDisposable
             if (!_locked.Add(path)) return;
             _everLocked++;
             if (copy != null) _lockedCopies.Add(copy);
-            if (_lastVisit.TryGetValue(path, out var last)) foreach (var v in last) v.Locked = true;
+            // Everyone who opened it just before is a candidate. The antivirus or a bystander may well have come last,
+            // so the last visitor gets no special weight; the rules in Judge tell them apart.
+            foreach (var v in _visits) if (v.At > Environment.TickCount64 - Recent && v.Path.Equals(path, StringComparison.OrdinalIgnoreCase)) v.Locked = true;
             first = !AlarmOn;
             if (first) _trouble = DateTime.UtcNow.AddSeconds(-2);
             Volatile.Write(ref _alarmUntil, Environment.TickCount64 + (long)_o.AlarmLasts.TotalMilliseconds);
@@ -237,9 +243,16 @@ public sealed class Guard : IDisposable
         {
             if (!AlarmOn || _stopped) return;
             lock (_gate) if (_locked.Contains(p) || _missing.ContainsKey(p)) continue;
-            if (_doors.Put(p)) n++; else PutBack(p, 0);
+            if (PutDoor(p)) n++; else PutBack(p, 0);
         }
         Log.Add("doors", null, n.ToString());
+    }
+
+    bool PutDoor(string path)
+    {
+        if (!_doors.Put(path)) return false;
+        if (Unchanged(path)) lock (_gate) _hadDoor.Add(path);
+        return true;
     }
 
     /// <summary>Somebody is waiting to open this file. Runs before they get in.</summary>
@@ -251,7 +264,6 @@ public sealed class Guard : IDisposable
         // Whoever opens a file after it was changed is not the one who changed it. Checked while the door is still shut.
         if (!Unchanged(path)) return;
         var waiting = Visitors(out var all);
-        var visits = new List<Visit>();
         lock (_gate)
         {
             foreach (var p in waiting)
@@ -260,10 +272,8 @@ public sealed class Guard : IDisposable
                 _writtenAtFirstVisit.TryAdd(who, p.WriteBytes);
                 // The file was unchanged when they knocked. If it is locked by now, this visit is the reason.
                 var v = new Visit(path, who, $"{p.Name}|{p.ParentPid}") { Locked = _locked.Contains(path) };
-                _visits.Add(v); visits.Add(v);
+                _visits.Add(v);
             }
-            if (visits.Count > 0) _lastVisit[path] = visits;
-            // Nobody visible (the antivirus, for example) changes nothing.
         }
         // Hold this door until the visitor's previous files have been judged, so it cannot outrun us.
         foreach (var p in waiting)
@@ -279,7 +289,6 @@ public sealed class Guard : IDisposable
             }
             Judge(p, all);
         }
-        Queue(() => PutBack(path, 0));
     }
 
     readonly Dictionary<long, uint> _stoodAtOtherDoors = [];
@@ -346,7 +355,7 @@ public sealed class Guard : IDisposable
         lock (_gate) if (_locked.Contains(path) || _missing.ContainsKey(path)) return;
         // A door belongs on a healthy file only. If this one changed, the change is being looked at already.
         if (!Unchanged(path)) return;
-        if (_doors.Put(path) || tries > 20) return;
+        if (PutDoor(path) || tries > 20) return;
         Task.Delay(10).ContinueWith(_ => Queue(() => PutBack(path, tries + 1)));
     }
 
@@ -384,11 +393,15 @@ public sealed class Guard : IDisposable
                 // The culprit was at nearly every door whose file was locked. A busy bystander was only at some, by chance.
                 var seen = _visits.Where(v => _locked.Contains(v.Path)).ToLookup(v => v.Group, v => v.Path, StringComparer.OrdinalIgnoreCase);
                 int doored = seen.SelectMany(g => g).Distinct(StringComparer.OrdinalIgnoreCase).Count();
-                if (locked < 0.8 * doored) return;
+                if (locked < 0.7 * doored) return;
+                // The antivirus can use up a door, so some visits go unseen. But the culprit was seen at half of these files at least.
+                if (locked < 0.5 * _hadDoor.Count(_locked.Contains)) return;
+                // Two sightings are enough on a quiet PC. If any other program was seen as well, chance could explain that few.
+                if (locked < _o.WitnessedWhenBusy && seen.Any(g => g.Key != group)) return;
                 if (!WroteEnough(mine, all)) return;
-                // Is another program tied to these files almost as strongly? Then wait for more evidence.
+                // Is another program tied to these files almost as strongly, and could it be the real one? Then wait for more evidence.
                 foreach (var rival in seen.Where(g => g.Key != group && g.Distinct(StringComparer.OrdinalIgnoreCase).Count() > locked / 2))
-                    if (WroteEnough([.. _visits.Where(v => v.Group == rival.Key)], all)) return;
+                    if (CouldBeInstead(group, rival.Key) && WroteEnough([.. _visits.Where(v => v.Group == rival.Key)], all)) return;
                 _guiltyGroups.Add(group);
                 Verdicts.Enqueue(p.Name);
             }
@@ -403,6 +416,21 @@ public sealed class Guard : IDisposable
             Log.Add("paused", null, $"{p.Name} ({p.Pid})");
             Queue(() => { PutThingsRight(); Braked?.Invoke(paused); });
         }
+    }
+
+    /// <summary>
+    /// Two programs opened the same files. One that only read them, such as a zip tool, must have come before the one
+    /// that locked them. The accused is clearly ahead only if it was seen at no fewer files than the rival and came later
+    /// at 8 of 10 files they share. Otherwise the rival could be the real one.
+    /// </summary>
+    bool CouldBeInstead(string accused, string rival)
+    {
+        Dictionary<string, int> Last(string group) => _visits.Select((v, i) => (v, i)).Where(x => x.v.Group == group && x.v.Locked)
+            .GroupBy(x => x.v.Path, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.Max(x => x.i), StringComparer.OrdinalIgnoreCase);
+        var a = Last(accused); var r = Last(rival);
+        if (a.Count < r.Count) return true;
+        var both = a.Keys.Where(r.ContainsKey).ToList();
+        return both.Count(f => a[f] > r[f]) < 0.8 * both.Count;
     }
 
     /// <summary>
@@ -463,7 +491,7 @@ public sealed class Guard : IDisposable
     /// <summary>The user says the paused program is fine: let it go on and stop accusing it.</summary>
     public void Forgive(PausedProgram p)
     {
-        lock (_gate) { _forgiven.Add(new Who(p.Pid, p.Created)); _guiltyGroups.Clear(); _visits.Clear(); _lastVisit.Clear(); _locked.Clear(); }
+        lock (_gate) { _forgiven.Add(new Who(p.Pid, p.Created)); _guiltyGroups.Clear(); _visits.Clear(); _hadDoor.Clear(); _locked.Clear(); }
         Volatile.Write(ref _alarmUntil, 0);
         _doors.Clear();
         p.Resume();
@@ -482,7 +510,7 @@ public sealed class Guard : IDisposable
             if (ended)
             {
                 _alarmUntil = 0;
-                _visits.Clear(); _lastVisit.Clear(); _writtenAtFirstVisit.Clear();
+                _visits.Clear(); _hadDoor.Clear(); _writtenAtFirstVisit.Clear();
                 Log.Add("alarm-over");
             }
         }

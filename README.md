@@ -1,8 +1,10 @@
-# Makbah (مكبح)
+# HALT
+
+**H**alts **A** **L**ocking **T**hreat
 
 A brake for programs that lock your files.
 
-Ransomware encrypts your files one after another and then asks for money. Makbah watches one folder on Windows. When a program starts locking files there, Makbah finds out which program it is, pauses it, and puts the files back.
+Ransomware encrypts your files one after another and then asks for money. HALT watches one folder on Windows. When a program starts locking files there, HALT finds out which program it is, pauses it, and puts the files back.
 
 It is a normal program: no driver, no admin rights, no service. It works beside Windows Defender and does not touch its settings.
 
@@ -10,7 +12,7 @@ It is a normal program: no driver, no admin rights, no service. It works beside 
 
 ## What it does, measured
 
-Each test locks 160 made-up files at full speed. Without Makbah, all 160 are locked in 150 ms.
+Each test locks 160 made-up files at full speed. Without HALT, all 160 are locked in 150 ms.
 
 | How the files are locked | Stopped | Files locked before the pause | Time to pause | Files back |
 |---|---|---|---|---|
@@ -32,16 +34,16 @@ Middle value first, lowest and highest in brackets. Slower runs do happen: one l
 | A zip program reading the same files at the same time | the right program was paused, after 22 of 160 files |
 | Locking slower than the alarm lasts | **not paused** (see below) |
 
-Run it yourself: `makbah-bench attack`, `makbah-bench normal`, `makbah-bench hard`. Raw results are in [docs/results](docs/results).
+Run it yourself: `halt-bench attack`, `halt-bench normal`, `halt-bench hard`. Raw results are in [docs/results](docs/results).
 
 ## What it misses
 
 - **Very slow locking.** The alarm lasts two minutes after each locked file. A program that waits longer than that between files is reported but not paused. The safe copies are kept, so the files can still be restored: 10 of 10 in the test, which used a one-second alarm to stay short.
-- **Some files are always reached first.** Makbah reacts, it does not prevent. It needs three locked files before it pauses anything.
+- **Some files are always reached first.** HALT reacts, it does not prevent. It needs three locked files before it pauses anything.
 - **Programs running as administrator.** Windows does not let a normal program look into or pause them. Not tested.
 - **Zip and Office files locked only in the middle.** Their contents already look like noise. If nothing else is locked, there is no alarm.
 - **Files locked inside a normal archive.** Putting files in a password-protected zip and deleting them looks the same as tidying up.
-- **Anything outside the watched folder**, and theft: Makbah does not stop a program from copying your files.
+- **Anything outside the watched folder**, and theft: HALT does not stop a program from copying your files.
 - **Side effect:** while the alarm is on, renaming a folder inside the watched folder can fail with "Access is denied". It failed in the test.
 - The safe copies take as much disk space as the watched folder.
 
@@ -49,11 +51,11 @@ This is a student project and has only been tested against its own practice lock
 
 ## How it finds the program
 
-Windows tells you that a file changed, but not who changed it. Commercial tools use a driver for that. Makbah uses doors:
+Windows tells you that a file changed, but not who changed it. Commercial tools use a driver for that. HALT uses doors:
 
 1. A healthy file turns into noise. The alarm goes on.
-2. Makbah asks Windows for an *oplock* on the other files. Now anyone who opens one has to wait until Makbah agrees.
-3. While a program waits, it stands still inside the "open a file" call. That is visible from outside, so Makbah sees who it is.
+2. HALT asks Windows for an *oplock* on the other files. Now anyone who opens one has to wait until HALT agrees.
+3. While a program waits, it stands still inside the "open a file" call. That is visible from outside, so HALT sees who it is.
 4. When the same program was at the door of the files that got locked, and wrote enough data to have done it, it is paused.
 
 More in [docs/DESIGN.md](docs/DESIGN.md).
@@ -67,7 +69,7 @@ dotnet build -c Release
 ```
 
 ```powershell
-.\src\Makbah\bin\Release\net9.0-windows\makbah.exe demo
+.\src\Halt\bin\Release\net9.0-windows\halt.exe demo
 ```
 
 The demo makes its own files, locks them, stops the locker, and opens a page that replays the recording slowly.
@@ -75,14 +77,14 @@ The demo makes its own files, locks them, stops the locker, and opens a page tha
 To watch a folder and only be told:
 
 ```powershell
-.\src\Makbah\bin\Release\net9.0-windows\makbah.exe watch D:\SomeFolder
+.\src\Halt\bin\Release\net9.0-windows\halt.exe watch D:\SomeFolder
 ```
 
 Add `--pause` to let it pause programs. That option has been tested only on programs the tests started themselves, so try it on a folder of copies first.
 
 ## The practice locker
 
-`makbah-practice` is harmless on purpose. It has no option to choose a folder. It locks a file only if it made the file itself, the bytes are still the ones it made, the file is not a link, and Windows confirms its real path is inside the practice folder. The key is saved before the first file is locked, and `makbah-practice undo` puts everything back.
+`halt-practice` is harmless on purpose. It has no option to choose a folder. It locks a file only if it made the file itself, the bytes are still the ones it made, the file is not a link, and Windows confirms its real path is inside the practice folder. The key is saved before the first file is locked, and `halt-practice undo` puts everything back.
 
 ## License
 

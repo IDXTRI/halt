@@ -6,13 +6,13 @@
 |---|---|
 | `Shape` | Looks at a file from the outside: its type, whether its ending fits that type, whether blocks of it are pure noise |
 | `Vault` | Safe copies, made ahead of time and held open so other programs cannot change or delete them |
-| `Doors` | Oplocks on files: a visitor waits until Makbah lets it in |
+| `Doors` | Oplocks on files: a visitor waits until HALT lets it in |
 | `Native` | The Windows calls, including "which threads are inside *open a file* right now" |
 | `Guard` | Puts it together: notice, find out who, pause, restore |
 | `Brake` | Decides which programs may be paused at all, and pauses them |
 | `Report` | One HTML file that replays the recording |
-| `Makbah.Practice` | The harmless locker |
-| `Makbah.Bench` | Measures attacks, ordinary work and hard cases |
+| `Halt.Practice` | The harmless locker |
+| `Halt.Bench` | Measures attacks, ordinary work and hard cases |
 
 ## What counts as locked
 
@@ -29,7 +29,7 @@ A program is accused only when all of this is true:
 3. It was at 80% or more of the doors whose file got locked.
 4. At least 70% of the files it opened got locked. A zip tool leaves files healthy behind it.
 5. It has written at least half as much as was locked.
-6. No other program fits almost as well. Otherwise Makbah waits for more evidence.
+6. No other program fits almost as well. Otherwise HALT waits for more evidence.
 
 "Waiting at the door" means: a thread is inside the open call, it does not move over several looks while the door is shut, and it was not already standing there at an earlier door.
 
@@ -39,13 +39,13 @@ While a program waits, its previous files are judged first. It cannot run ahead 
 
 ## Pausing and restoring
 
-`Brake` never pauses Windows' own programs, Makbah, or the programs Makbah was started from. By default it pauses nothing and only tells. The demo and all tests may pause only programs that they started themselves.
+`Brake` never pauses Windows' own programs, HALT, or the programs HALT was started from. By default it pauses nothing and only tells. The demo and all tests may pause only programs that they started themselves.
 
 After the pause, every damaged file is restored and its hash is checked. Files that changed in the seconds around the attack are restored too. Nothing is thrown away: the changed versions go to `locked-copies`, in case the pause was a mistake. A file that the paused program still holds comes back after the program is ended.
 
 ## Safety limits
 
-- A door opens by itself after 150 ms. If Makbah crashes, Windows opens all of them.
+- A door opens by itself after 150 ms. If HALT crashes, Windows opens all of them.
 - Doors exist only during an alarm.
 - Whole drives, Windows folders, installed programs, the whole user folder and network folders are refused.
-- If Makbah itself is closed by force, a paused program stays paused.
+- If HALT itself is closed by force, a paused program stays paused.

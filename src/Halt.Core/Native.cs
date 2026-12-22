@@ -1,9 +1,9 @@
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace Makbah;
+namespace Halt;
 
-/// <summary>The few Windows calls Makbah needs. All of them work for a normal, non-admin program.</summary>
+/// <summary>The few Windows calls HALT needs. All of them work for a normal, non-admin program.</summary>
 public static unsafe class Native
 {
     public const uint ProcessQueryInformation = 0x0400, ProcessSuspendResume = 0x0800, ProcessTerminate = 0x0001, ProcessQueryLimited = 0x1000;

@@ -1,8 +1,8 @@
-I built a brake for ransomware. It is called Makbah (مكبح).
+I built a brake for ransomware. It is called HALT: Halts A Locking Threat.
 
-Ransomware locks your files one by one. Makbah watches a folder on Windows, finds the program that is doing it, pauses it, and puts the files back.
+Ransomware locks your files one by one. HALT watches a folder on Windows, finds the program that is doing it, pauses it, and puts the files back.
 
-In my test, a harmless practice program locks 160 files in 150 ms. With Makbah it is paused after about 60 ms, with around 12 files locked, and all 160 come back.
+In my test, a harmless practice program locks 160 files in 150 ms. With HALT it is paused after about 60 ms, with around 12 files locked, and all 160 come back.
 
 The hard part was a simple question: who changed this file? Windows does not tell you. Commercial tools use a driver to find out. I wanted to do it with a normal program.
 

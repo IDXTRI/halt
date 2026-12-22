@@ -4,13 +4,13 @@
 
 | Tool | What it does | Difference |
 |---|---|---|
-| [Controlled Folder Access](https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview) (Windows) | Only trusted programs may change protected folders | It decides by *who you are*, so new honest programs can be blocked until you allow them. Makbah decides by *what you do*. The two work together |
-| [ThreatDown rollback](https://www.threatdown.com/blog/faq-how-does-malwarebytes-ransomware-rollback-work/) (commercial) | A kernel driver copies each file before it changes | Stronger, but needs a driver. Makbah copies ahead of time |
+| [Controlled Folder Access](https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview) (Windows) | Only trusted programs may change protected folders | It decides by *who you are*, so new honest programs can be blocked until you allow them. HALT decides by *what you do*. The two work together |
+| [ThreatDown rollback](https://www.threatdown.com/blog/faq-how-does-malwarebytes-ransomware-rollback-work/) (commercial) | A kernel driver copies each file before it changes | Stronger, but needs a driver. HALT copies ahead of time |
 | [RansomWhere?](https://objective-see.org/products/ransomwhere.html) (macOS) | Pauses a program that quickly makes encrypted files, and asks the user | The closest relative. It is for macOS |
 | [RansomWatch](https://github.com/RafWu/RansomWatch) | Detects ransomware on Windows with a minifilter driver | Needs a driver |
 | [PurrsomWatch](https://github.com/buu-huu/purrsom-watch) | Watches decoy files, without a driver | Its page does not say how it finds the program |
 
-This was a quick look at web pages, not a test of these products. Makbah does not replace any of them. What it adds is a way to name the program without a driver, with the numbers and the misses written down.
+This was a quick look at web pages, not a test of these products. HALT does not replace any of them. What it adds is a way to name the program without a driver, with the numbers and the misses written down.
 
 ## 2026-12-22: how to find the program without a driver
 

@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using Makbah.Practice;
+using Halt.Practice;
 
-namespace Makbah.Tests;
+namespace Halt.Tests;
 
 /// <summary>Everything here uses the one practice folder, so it runs one test at a time.</summary>
 [Collection("practice"), Trait("Uses", "PracticeFolder")]
@@ -77,7 +77,7 @@ public sealed class GuardTests : IDisposable
     {
         var r = PracticeRun.Run(VaultPath, 120, style);
         Assert.Equal(1, r.Paused);
-        Assert.Equal(["makbah-practice.exe"], r.Verdicts);
+        Assert.Equal(["halt-practice.exe"], r.Verdicts);
         Assert.True(r.LockedBeforePause < 120);
         Assert.Equal(120, r.IntactAtEnd);
     }

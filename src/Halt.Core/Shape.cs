@@ -1,4 +1,4 @@
-namespace Makbah;
+namespace Halt;
 
 public enum Kind { Empty, Text, Jpeg, Png, Gif, Zip, Pdf, Gzip, SevenZip, Rar, Exe, GitPack, Zlib, Bmp, Office, Sqlite, Media, Other }
 

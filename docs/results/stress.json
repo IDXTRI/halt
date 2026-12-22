@@ -1,0 +1,492 @@
+[
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 0,
+    "files": 80,
+    "lockedBeforePause": 6,
+    "msToPause": 211.3,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 1,
+    "files": 80,
+    "lockedBeforePause": 20,
+    "msToPause": 167.8,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 2,
+    "files": 80,
+    "lockedBeforePause": 11,
+    "msToPause": 53.6,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 3,
+    "files": 80,
+    "lockedBeforePause": 12,
+    "msToPause": 112.4,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 4,
+    "files": 80,
+    "lockedBeforePause": 3,
+    "msToPause": 59.1,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 5,
+    "files": 80,
+    "lockedBeforePause": 9,
+    "msToPause": 116.8,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 6,
+    "files": 80,
+    "lockedBeforePause": 13,
+    "msToPause": 139,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 7,
+    "files": 80,
+    "lockedBeforePause": 12,
+    "msToPause": 102,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 8,
+    "files": 80,
+    "lockedBeforePause": 3,
+    "msToPause": 91.3,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 9,
+    "files": 80,
+    "lockedBeforePause": 7,
+    "msToPause": 64,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 10,
+    "files": 80,
+    "lockedBeforePause": 15,
+    "msToPause": 148.9,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 11,
+    "files": 80,
+    "lockedBeforePause": 14,
+    "msToPause": 171.1,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 12,
+    "files": 80,
+    "lockedBeforePause": 3,
+    "msToPause": 73.6,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 13,
+    "files": 80,
+    "lockedBeforePause": 16,
+    "msToPause": 54.1,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 14,
+    "files": 80,
+    "lockedBeforePause": 11,
+    "msToPause": 56.9,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 15,
+    "files": 80,
+    "lockedBeforePause": 11,
+    "msToPause": 85.4,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 16,
+    "files": 80,
+    "lockedBeforePause": 3,
+    "msToPause": 92.7,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 17,
+    "files": 80,
+    "lockedBeforePause": 16,
+    "msToPause": 59.3,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 18,
+    "files": 80,
+    "lockedBeforePause": 6,
+    "msToPause": 73.9,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 19,
+    "files": 80,
+    "lockedBeforePause": 11,
+    "msToPause": 96,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 20,
+    "files": 80,
+    "lockedBeforePause": 3,
+    "msToPause": 90.1,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 21,
+    "files": 80,
+    "lockedBeforePause": 15,
+    "msToPause": 68.9,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 22,
+    "files": 80,
+    "lockedBeforePause": 10,
+    "msToPause": 54.5,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 23,
+    "files": 80,
+    "lockedBeforePause": 12,
+    "msToPause": 101.8,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 24,
+    "files": 80,
+    "lockedBeforePause": 3,
+    "msToPause": 100.6,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 25,
+    "files": 80,
+    "lockedBeforePause": 16,
+    "msToPause": 66.9,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 26,
+    "files": 80,
+    "lockedBeforePause": 12,
+    "msToPause": 63.8,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 27,
+    "files": 80,
+    "lockedBeforePause": 11,
+    "msToPause": 94.4,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 28,
+    "files": 80,
+    "lockedBeforePause": 3,
+    "msToPause": 96.8,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 29,
+    "files": 80,
+    "lockedBeforePause": 16,
+    "msToPause": 64.7,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 30,
+    "files": 80,
+    "lockedBeforePause": 16,
+    "msToPause": 132.7,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "edges, 0 ms between files",
+    "run": 31,
+    "files": 80,
+    "lockedBeforePause": 12,
+    "msToPause": 105.3,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 10 ms between files",
+    "run": 32,
+    "files": 80,
+    "lockedBeforePause": 7,
+    "msToPause": 318.5,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace, 0 ms between files",
+    "run": 33,
+    "files": 80,
+    "lockedBeforePause": 16,
+    "msToPause": 69.6,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  },
+  {
+    "test": "copy, 0 ms between files",
+    "run": 34,
+    "files": 80,
+    "lockedBeforePause": 5,
+    "msToPause": 57.3,
+    "paused": 1,
+    "intactWhilePaused": 80,
+    "intactAtEnd": 80,
+    "intactAfterAsking": 80,
+    "accused": [
+      "halt-practice.exe"
+    ]
+  }
+]

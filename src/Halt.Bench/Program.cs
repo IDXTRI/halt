@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Makbah;
-using Makbah.Bench;
-using Makbah.Practice;
+using Halt;
+using Halt.Bench;
+using Halt.Practice;
 
 string work = Path.GetFullPath("work"), results = Path.GetFullPath(Path.Combine("docs", "results")), vault = Path.Combine(work, "vault");
 Directory.CreateDirectory(results);
@@ -29,7 +29,7 @@ switch (args.FirstOrDefault())
             var all = Enumerable.Range(1, runs).Select(i => { var r = PracticeRun.Run(vault, style: style); rows.Add(Row(style, i, r)); return r; }).ToList();
             string Middle(IEnumerable<double> v) { var o = v.Order().ToList(); return $"{(o[(o.Count - 1) / 2] + o[o.Count / 2]) / 2:F0} (lowest {o[0]:F0}, highest {o[^1]:F0})"; }
             var stopped = all.Where(r => r.MsToPause != null).ToList();
-            Console.WriteLine($"{style}: stopped {stopped.Count} of {runs}; files locked before the pause, median {Middle(all.Select(r => (double)r.LockedBeforePause))}; ms to pause, median {Middle(stopped.Select(r => r.MsToPause!.Value))}; every file intact at the end in {all.Count(r => r.IntactAtEnd == r.Files)} of {runs}; intact while still paused, lowest {all.Min(r => r.IntactWhilePaused)}; wrong accusations {all.Sum(r => r.Verdicts.Count(v => v != "makbah-practice.exe"))}");
+            Console.WriteLine($"{style}: stopped {stopped.Count} of {runs}; files locked before the pause, median {Middle(all.Select(r => (double)r.LockedBeforePause))}; ms to pause, median {Middle(stopped.Select(r => r.MsToPause!.Value))}; every file intact at the end in {all.Count(r => r.IntactAtEnd == r.Files)} of {runs}; intact while still paused, lowest {all.Min(r => r.IntactWhilePaused)}; wrong accusations {all.Sum(r => r.Verdicts.Count(v => v != "halt-practice.exe"))}");
         }
         Save("attack", rows);
         break;
@@ -39,10 +39,39 @@ switch (args.FirstOrDefault())
         for (int i = 0; i < int.Parse(args[3]); i++)
         {
             string ev = ""; Guard? seen = null;
-            var r = PracticeRun.Run(vault, 80, attack: (g, p) => { seen = g; using var l = PracticeRun.StartLocker("lock", "--style", args[1], "--delay", args[2]); while (!l.HasExited && g.Paused.Count == 0) Thread.Sleep(2); Thread.Sleep(50); ev = g.Evidence(); });
-            Console.WriteLine(Line(args[1] + " " + args[2] + " ms", r) + (r.Paused == 0 || r.MsToPause > 150 ? "\n     " + ev + "\n     " + string.Join(" | ", r.Lines.Where(l => l.What is not ("locked" or "restored")).Select(l => $"{l.Ms:F0} {l.What} {l.File?.Split('\\')[^1]} {l.Who}")) : ""));
+            var r = PracticeRun.Run(vault, 80, attack: (g, p) => { seen = g; using var l = PracticeRun.StartLocker("lock", "--style", args[1], "--delay", args[2]); while (!l.HasExited && !PracticeRun.Caught(g)) Thread.Sleep(2); Thread.Sleep(50); ev = g.Evidence(); });
+            Console.WriteLine(Line(args[1] + " " + args[2] + " ms", r) + (r.Paused == 0 || r.MsToPause > 150 ? "\n     " + ev + $"\n     door limit reached {r.Lines.Count(l => l.What == "door-limit")} times, doors met {r.Knocks}" + "\n     " + string.Join(" | ", r.Lines.Where(l => l.What is not ("locked" or "restored" or "door-limit")).Select(l => $"{l.Ms:F0} {l.What} {l.File?.Split('\\')[^1]} {l.Who}")) : ""));
         }
         break;
+
+    case "stress": // attacks while all the ordinary jobs, each with its own guard, run beside them
+    {
+        using var stop = new CancellationTokenSource();
+        var beside = Task.Run(() =>
+        {
+            while (!stop.IsCancellationRequested)
+            {
+                using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!, "normal --no-save") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!;
+                p.StandardOutput.ReadToEnd(); p.WaitForExit();
+            }
+        });
+        Thread.Sleep(1500);
+        var rows = new List<object>(); var clock = System.Diagnostics.Stopwatch.StartNew();
+        var plans = new[] { ("inplace", 10), ("inplace", 0), ("copy", 0), ("edges", 0) };
+        var all = new List<PracticeRun.Result>();
+        for (int i = 0; clock.Elapsed.TotalSeconds < 40; i++)
+        {
+            var (style, delay) = plans[i % 4]; string ev = "";
+            var r = PracticeRun.Run(vault, 80, attack: (g, p) => { using var l = PracticeRun.StartLocker("lock", "--style", style, "--delay", delay.ToString()); while (!l.HasExited && !PracticeRun.Caught(g)) Thread.Sleep(2); Thread.Sleep(50); ev = g.Evidence(); });
+            all.Add(r); rows.Add(Row($"{style}, {delay} ms between files", i, r));
+            if (r.MsToPause is null || r.IntactAtEnd < r.Files || r.Verdicts.Any(v => v != "halt-practice.exe")) Console.WriteLine(Line(style + " " + delay, r) + "\n     " + ev);
+        }
+        stop.Cancel(); beside.Wait();
+        var ms = all.Where(r => r.MsToPause != null).Select(r => r.MsToPause!.Value).Order().ToList(); var n = all.Select(r => r.LockedBeforePause).Order().ToList();
+        Console.WriteLine($"stress: stopped {ms.Count} of {all.Count}; all files back in {all.Count(r => r.IntactAtEnd == r.Files)}; wrong accusations {all.Sum(r => r.Verdicts.Count(v => v != "halt-practice.exe"))}; files locked before the pause median {n[n.Count / 2]}, highest {n[^1]} of 80; ms to pause median {ms[ms.Count / 2]:F0}, highest {ms[^1]:F0}");
+        Save("stress", rows);
+        break;
+    }
 
     case "normal":
     {
@@ -51,7 +80,29 @@ switch (args.FirstOrDefault())
         var done = new Dictionary<string, Normal.Outcome>();
         Parallel.ForEach(jobs, new ParallelOptions { MaxDegreeOfParallelism = 3 }, x => { var o = Normal.Try(x.j, work, x.Item2); lock (done) done[x.j.Name + (x.Item2 ? " (alarm on)" : "")] = o; });
         foreach (var (k, o) in done.OrderBy(d => d.Key)) Console.WriteLine($"{k,-28} finished {o.Finished,-5} accused {o.Accused} paused {o.Paused} seen as locked {o.SeenAsLocked} doors met {o.Knocks,4} {o.Seconds,5:F1} s {o.Problem}");
-        Save("normal", done.OrderBy(d => d.Key).Select(d => new { test = d.Key, d.Value.What, d.Value.Finished, d.Value.Accused, d.Value.Paused, d.Value.SeenAsLocked, d.Value.Knocks }));
+        if (!args.Contains("--no-save")) Save("normal", done.OrderBy(d => d.Key).Select(d => new { test = d.Key, d.Value.What, d.Value.Finished, d.Value.Accused, d.Value.Paused, d.Value.SeenAsLocked, d.Value.Knocks }));
+        break;
+    }
+
+    case "zip": // a zip tool reads the same files while they are being locked
+    {
+        var rows = new List<object>();
+        for (int z = 1; z <= int.Parse(args.ElementAtOrDefault(1) ?? "20"); z++)
+        {
+            string ev = "";
+            var r = PracticeRun.Run(vault, attack: (g, p) =>
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "tar.exe")) { WorkingDirectory = p.Files, UseShellExecute = false, CreateNoWindow = true };
+            foreach (var a in new[] { "-a", "-c", "-f", Path.Combine(work, "beside.zip"), "." }) psi.ArgumentList.Add(a);
+            using var zip = System.Diagnostics.Process.Start(psi)!;
+            using var locker = PracticeRun.StartLocker("lock");
+            while (!locker.HasExited && !PracticeRun.Caught(g)) Thread.Sleep(5);
+            ev = g.Evidence();
+            zip.WaitForExit(10_000);
+            });
+            rows.Add(Row("zip at the same time", z, r)); Console.WriteLine(Line("zip at the same time", r) + (r.MsToPause is null || r.Verdicts.Any(v => v != "halt-practice.exe") ? "\n     " + ev : ""));
+        }
+        Save("zip", rows);
         break;
     }
 
@@ -75,19 +126,10 @@ switch (args.FirstOrDefault())
         }
         Try("per file, busy PC", () => Beside(() => PracticeRun.Run(vault, 80, attack: OnePerFile)));
         for (int i = 0; i < 3; i++) Try("full speed, busy PC", () => Beside(() => PracticeRun.Run(vault)));
-        Try("zip at the same time", () => PracticeRun.Run(vault, attack: (g, p) =>
-        {
-            var psi = new System.Diagnostics.ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "tar.exe")) { WorkingDirectory = p.Files, UseShellExecute = false, CreateNoWindow = true };
-            foreach (var a in new[] { "-a", "-c", "-f", Path.Combine(work, "beside.zip"), "." }) psi.ArgumentList.Add(a);
-            using var zip = System.Diagnostics.Process.Start(psi)!;
-            using var locker = PracticeRun.StartLocker("lock");
-            while (!locker.HasExited && g.Paused.Count == 0) Thread.Sleep(5);
-            zip.WaitForExit(10_000);
-        }));
         // The alarm normally lasts two minutes. Here it lasts one second, so "slower than the alarm" fits in a short test.
         Try("slower than the alarm", () => PracticeRun.Run(vault, 10, delayMs: 1600, options: new() { AlarmLasts = TimeSpan.FromSeconds(1) }));
         Save("hard", rows);
         break;
     }
-    default: Console.WriteLine("makbah-bench attack [runs] | normal | hard   (run from the project folder)"); break;
+    default: Console.WriteLine("halt-bench attack [runs] | normal | hard | zip [runs] | stress   (run from the project folder)"); break;
 }

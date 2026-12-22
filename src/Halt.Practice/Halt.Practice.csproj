@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <AssemblyName>makbah-practice</AssemblyName>
+    <AssemblyName>halt-practice</AssemblyName>
   </PropertyGroup>
 </Project>

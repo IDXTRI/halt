@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.Win32.SafeHandles;
 
-namespace Makbah.Practice;
+namespace Halt.Practice;
 
 public enum LockStyle
 {
@@ -28,7 +28,7 @@ public sealed class RefusedException(string why) : Exception(why);
 /// </summary>
 public sealed unsafe class PracticeFolder
 {
-    public const string FolderName = "makbah-practice";
+    public const string FolderName = "halt-practice";
     public const string LockedEnding = ".practice-locked";
     const int Edge = 4096;
 
@@ -70,7 +70,7 @@ public sealed unsafe class PracticeFolder
     public static PracticeFolder Open()
     {
         string root = FixedRoot, book = Path.Combine(root, "undo.json");
-        if (!File.Exists(book)) throw new RefusedException("There is no practice folder yet. Run: makbah-practice create");
+        if (!File.Exists(book)) throw new RefusedException("There is no practice folder yet. Run: halt-practice create");
         RequireRealRoot(root);
         var b = JsonSerializer.Deserialize<Book>(File.ReadAllText(book));
         if (b is null || b.MadeBy != FolderName || b.Key.Length != 64) throw new RefusedException("The practice list is not one of mine.");

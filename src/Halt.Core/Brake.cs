@@ -1,6 +1,6 @@
 using Microsoft.Win32.SafeHandles;
 
-namespace Makbah;
+namespace Halt;
 
 /// <summary>A program that has been paused. The handle is kept, so the pid can never point at something else later.</summary>
 public sealed class PausedProgram(int pid, long created, string name, string? path, SafeProcessHandle handle) : IDisposable
@@ -52,8 +52,8 @@ public sealed class Brake(Func<Native.Proc, IReadOnlyDictionary<int, Native.Proc
     public string? WhyNot(Native.Proc p, IReadOnlyDictionary<int, Native.Proc> all)
     {
         if (p.Pid <= 4 || Never.Contains(p.Name)) return "it is part of Windows";
-        if (p.Pid == Environment.ProcessId) return "it is Makbah itself";
-        if (all.TryGetValue(Environment.ProcessId, out var me) && StartedBy(me, p.Pid, all)) return "Makbah was started from it";
+        if (p.Pid == Environment.ProcessId) return "it is HALT itself";
+        if (all.TryGetValue(Environment.ProcessId, out var me) && StartedBy(me, p.Pid, all)) return "HALT was started from it";
         return mayPause(p, all) ? null : "this run is not allowed to pause it";
     }
 

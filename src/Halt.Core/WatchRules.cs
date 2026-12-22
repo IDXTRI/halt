@@ -1,4 +1,4 @@
-namespace Makbah;
+namespace Halt;
 
 public sealed class RefusedException(string why) : Exception(why);
 

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Makbah;
+namespace Halt;
 
 /// <summary>Writes the page that shows what happened. One file, no network, no script from anywhere else.</summary>
 public static class Report

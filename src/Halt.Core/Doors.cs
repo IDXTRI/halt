@@ -1,15 +1,16 @@
 using System.Collections.Concurrent;
 using Microsoft.Win32.SafeHandles;
 
-namespace Makbah;
+namespace Halt;
 
 /// <summary>
 /// "Doors" on files. Windows lets a program ask for an oplock: a promise that Windows will tell it, and wait,
-/// before anyone else opens that file. While the other program waits, Makbah can see who it is.
+/// before anyone else opens that file. While the other program waits, HALT can see who it is.
 /// Doors exist only during an alarm, and every door opens by itself after a short limit.
 /// </summary>
 /// <param name="knock">Called while the visitor waits.</param>
-public sealed unsafe class Doors(Action<string> knock) : IDisposable
+/// <param name="passed">Called right after the visitor was let in, so the door can be put back without a gap.</param>
+public sealed unsafe class Doors(Action<string> knock, Action<string>? passed = null) : IDisposable
 {
     const uint RequestOplock = 0x00090240;
     const int Pending = 997;
@@ -74,6 +75,7 @@ public sealed unsafe class Doors(Action<string> knock) : IDisposable
             d.Port.FreeNativeOverlapped(ov);
             d.Port.Dispose();
         }
+        if (!ours) passed?.Invoke(d.Path);
     }
 
     public void Remove(string path) { if (_doors.TryRemove(path, out var d)) Close(d); }

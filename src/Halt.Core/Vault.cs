@@ -1,11 +1,11 @@
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
 
-namespace Makbah;
+namespace Halt;
 
 /// <summary>
 /// Safe copies of the watched files. A program without a driver cannot copy a file at the moment before it changes,
-/// so the copies are made ahead of time. Each copy is held open without write or delete sharing: while Makbah
+/// so the copies are made ahead of time. Each copy is held open without write or delete sharing: while HALT
 /// runs, other programs cannot change or remove it.
 /// </summary>
 public sealed class Vault(string folder) : IDisposable

@@ -1,6 +1,6 @@
 using System.Diagnostics;
-using Makbah;
-using Makbah.Practice;
+using Halt;
+using Halt.Practice;
 
 string? Option(string name) { int i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
 
@@ -8,18 +8,18 @@ try
 {
     return args.FirstOrDefault() switch { "demo" => Demo(), "watch" when args.Length > 1 => Watch(args[1]), _ => Help() };
 }
-catch (Makbah.RefusedException e) { Console.Error.WriteLine("Refused: " + e.Message); return 2; }
-catch (Makbah.Practice.RefusedException e) { Console.Error.WriteLine("Refused: " + e.Message); return 2; }
+catch (Halt.RefusedException e) { Console.Error.WriteLine("Refused: " + e.Message); return 2; }
+catch (Halt.Practice.RefusedException e) { Console.Error.WriteLine("Refused: " + e.Message); return 2; }
 
 int Help()
 {
     Console.WriteLine("""
-        makbah: a brake for programs that lock your files.
+        halt: a brake for programs that lock your files.
 
-          makbah demo                       a safe rehearsal with made-up files, then a page that shows it
-               --report <file>              where to write the page (default: makbah-report.html here)
+          halt demo                       a safe rehearsal with made-up files, then a page that shows it
+               --report <file>              where to write the page (default: halt-report.html here)
                --no-open                    do not open the page
-          makbah watch <folder>             watch one folder and tell you when a program locks files in it
+          halt watch <folder>             watch one folder and tell you when a program locks files in it
                --pause                      also pause that program and put the files back
                --vault <folder>             where the safe copies go
 
@@ -30,8 +30,8 @@ int Help()
 
 int Demo()
 {
-    string report = Path.GetFullPath(Option("--report") ?? "makbah-report.html");
-    string vault = Path.Combine(Path.GetTempPath(), "makbah-demo-vault");
+    string report = Path.GetFullPath(Option("--report") ?? "halt-report.html");
+    string vault = Path.Combine(Path.GetTempPath(), "halt-demo-vault");
     Console.WriteLine("Making 160 made-up files, then locking them as fast as this PC can...");
     var r = PracticeRun.Run(vault);
     Report.Write(Report.From(r, Path.Combine(PracticeFolder.FixedRoot, "files")), report);
@@ -48,7 +48,7 @@ int Demo()
 int Watch(string folder)
 {
     bool pause = args.Contains("--pause");
-    string vault = Option("--vault") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Makbah", DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+    string vault = Option("--vault") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Halt", DateTime.Now.ToString("yyyyMMdd-HHmmss"));
     var log = new RunLog();
     log.Added += l =>
     {
