@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="report.html" LogicalName="report.html" Condition="Exists('report.html')" />
+    <ProjectReference Include="..\Makbah.Practice\Makbah.Practice.csproj" />
+  </ItemGroup>
+</Project>

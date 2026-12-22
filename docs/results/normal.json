@@ -1,0 +1,164 @@
+[
+  {
+    "test": "build",
+    "What": "Build a small C# program (dotnet build)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "build (alarm on)",
+    "What": "Build a small C# program (dotnet build)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "copy",
+    "What": "Copy everything to a second folder (robocopy)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "copy (alarm on)",
+    "What": "Copy everything to a second folder (robocopy)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 134
+  },
+  {
+    "test": "git",
+    "What": "Commit, switch branches five times, clean up (git)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "git (alarm on)",
+    "What": "Commit, switch branches five times, clean up (git)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 212
+  },
+  {
+    "test": "gzip-each",
+    "What": "Replace every file with a .gz version",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "gzip-each (alarm on)",
+    "What": "Replace every file with a .gz version",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 212
+  },
+  {
+    "test": "photo-export",
+    "What": "Save every photo again, smaller, over the original",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "photo-export (alarm on)",
+    "What": "Save every photo again, smaller, over the original",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 64
+  },
+  {
+    "test": "rename",
+    "What": "Rename every file and move the folders",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "rename (alarm on)",
+    "What": "Rename every file and move the folders",
+    "Finished": false,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 38
+  },
+  {
+    "test": "rewrite-text",
+    "What": "Change a word in every text file",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "rewrite-text (alarm on)",
+    "What": "Change a word in every text file",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 91
+  },
+  {
+    "test": "zip",
+    "What": "Zip the folder into itself (Windows tar)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "zip (alarm on)",
+    "What": "Zip the folder into itself (Windows tar)",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 142
+  },
+  {
+    "test": "zip-and-delete",
+    "What": "Zip the folder, then delete the originals",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 0
+  },
+  {
+    "test": "zip-and-delete (alarm on)",
+    "What": "Zip the folder, then delete the originals",
+    "Finished": true,
+    "Accused": 0,
+    "Paused": 0,
+    "SeenAsLocked": 0,
+    "Knocks": 221
+  }
+]
