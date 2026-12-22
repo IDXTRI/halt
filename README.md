@@ -18,7 +18,7 @@ Each test locks 160 made-up files at full speed. Without Makbah, all 160 are loc
 | Locked copy, original deleted | 10 of 10 | 10 (5 to 15) | 52 ms (46 to 82) | all 160, every run |
 | Start and end of each file left alone | 10 of 10 | 11 (8 to 27) | 81 ms (66 to 124) | all 160, every run |
 
-Middle value first, lowest and highest in brackets. The counts come from the practice locker's own journal, not from the guard.
+Middle value first, lowest and highest in brackets. Slower runs do happen: one later demo run reached 58 files in 203 ms before the pause, and all 160 still came back. The counts come from the practice locker's own journal, not from the guard.
 
 **Ordinary work: 0 false alarms in 18 runs.** Zipping, zipping and deleting the originals, replacing files with `.gz`, copying, saving photos again, changing text files, renaming, `git` commits and branch switches, and a `dotnet build`. Each ran twice: normally, and with the alarm already on.
 
