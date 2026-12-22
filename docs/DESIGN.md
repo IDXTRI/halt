@@ -25,11 +25,13 @@ JPEG data has a rule that noise breaks at once: a `0xFF` byte is always escaped.
 A program is accused only when all of this is true:
 
 1. At least 3 files are locked.
-2. It was waiting at the door of at least 2 of them, while they were still unchanged.
-3. It was at 80% or more of the doors whose file got locked.
+2. It opened at least 2 of them while they were still unchanged, at most 5 seconds before they were locked. If any other program was seen at the doors, at least 5.
+3. It was at 70% or more of the doors whose file got locked and whose visitor was seen, and at half of all locked files that had a door.
 4. At least 70% of the files it opened got locked. A zip tool leaves files healthy behind it.
 5. It has written at least half as much as was locked.
-6. No other program fits almost as well. Otherwise HALT waits for more evidence.
+6. It is clearly ahead of every rival: seen at no fewer files, and later at 8 of 10 files they share. A program that only reads a file must have come before the one that locked it.
+
+If a rule is not met, HALT waits for more evidence.
 
 "Waiting at the door" means: a thread is inside the open call, it does not move over several looks while the door is shut, and it was not already standing there at an earlier door.
 

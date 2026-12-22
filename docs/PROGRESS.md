@@ -7,6 +7,8 @@ Works:
 - Finds, pauses and ends the program; restores the files
 - 0 false alarms in 18 runs of ordinary work
 - 39 tests pass
+- Paused the right program in 103 of 103 attacks on a busy PC and in 20 of 20 with a zip tool on the same files
+- Renamed to HALT
 - Demo page in English and Arabic
 
 Not done or not tested:
@@ -21,4 +23,5 @@ Next, in this order:
 1. Move to .NET 10
 2. Remember locked files across alarms, so slow locking is paused too
 3. Decoy files, for Zip and Office files locked only in the middle
-4. Keep more than one safe copy of each file
+4. Decide sooner when a zip tool reads the same files
+5. Keep more than one safe copy of each file

@@ -12,15 +12,15 @@ It is a normal program: no driver, no admin rights, no service. It works beside 
 
 ## What it does, measured
 
-Each test locks 160 made-up files at full speed. Without HALT, all 160 are locked in 150 ms.
+Each test locks 160 made-up files at full speed. Without HALT, all 160 are locked in 146 ms.
 
 | How the files are locked | Stopped | Files locked before the pause | Time to pause | Files back |
 |---|---|---|---|---|
-| Rewritten in place | 10 of 10 | 12 (8 to 22) | 60 ms (42 to 88) | all 160, every run |
-| Locked copy, original deleted | 10 of 10 | 10 (5 to 15) | 52 ms (46 to 82) | all 160, every run |
-| Start and end of each file left alone | 10 of 10 | 11 (8 to 27) | 81 ms (66 to 124) | all 160, every run |
+| Rewritten in place | 10 of 10 | 16 (7 to 30) | 61 ms (50 to 106) | all 160, every run |
+| Locked copy, original deleted | 10 of 10 | 11 (6 to 13) | 55 ms (48 to 115) | all 160, every run |
+| Start and end of each file left alone | 10 of 10 | 11 (7 to 14) | 106 ms (85 to 173) | all 160, every run |
 
-Middle value first, lowest and highest in brackets. Slower runs do happen: one later demo run reached 58 files in 203 ms before the pause, and all 160 still came back. The counts come from the practice locker's own journal, not from the guard.
+Middle value first, lowest and highest in brackets. The counts come from the practice locker's own journal, not from the guard.
 
 **Ordinary work: 0 false alarms in 18 runs.** Zipping, zipping and deleting the originals, replacing files with `.gz`, copying, saving photos again, changing text files, renaming, `git` commits and branch switches, and a `dotnet build`. Each ran twice: normally, and with the alarm already on.
 
@@ -30,16 +30,16 @@ Middle value first, lowest and highest in brackets. Slower runs do happen: one l
 |---|---|
 | Two files a second | paused after 3 of 40 files |
 | A new program for every file | paused after 3 of 80 files |
-| Full speed while `git` and `gzip` keep the PC busy | paused in 3 of 3 runs, after 11 to 15 of 160 files |
-| A zip program reading the same files at the same time | the right program was paused, after 22 of 160 files |
+| Busy PC: all the ordinary jobs above run beside the attack, 80 files | paused in 103 of 103 runs, usually after 10 or 11 files, 21 at worst; slowest pause 441 ms; nobody else accused |
+| A zip program reading the same files at the same time | the right program was paused in 20 of 20 runs, but late: after 75 of 160 files (8 to 99) |
 | Locking slower than the alarm lasts | **not paused** (see below) |
 
-Run it yourself: `halt-bench attack`, `halt-bench normal`, `halt-bench hard`. Raw results are in [docs/results](docs/results).
+Run it yourself: `halt-bench attack`, `halt-bench normal`, `halt-bench hard`, `halt-bench zip`, `halt-bench stress`. Raw results are in [docs/results](docs/results).
 
 ## What it misses
 
 - **Very slow locking.** The alarm lasts two minutes after each locked file. A program that waits longer than that between files is reported but not paused. The safe copies are kept, so the files can still be restored: 10 of 10 in the test, which used a one-second alarm to stay short.
-- **Some files are always reached first.** HALT reacts, it does not prevent. It needs three locked files before it pauses anything.
+- **Some files are always reached first.** HALT reacts, it does not prevent. It needs three locked files before it pauses anything, and more when other programs are using the same files.
 - **Programs running as administrator.** Windows does not let a normal program look into or pause them. Not tested.
 - **Zip and Office files locked only in the middle.** Their contents already look like noise. If nothing else is locked, there is no alarm.
 - **Files locked inside a normal archive.** Putting files in a password-protected zip and deleting them looks the same as tidying up.
@@ -56,7 +56,7 @@ Windows tells you that a file changed, but not who changed it. Commercial tools 
 1. A healthy file turns into noise. The alarm goes on.
 2. HALT asks Windows for an *oplock* on the other files. Now anyone who opens one has to wait until HALT agrees.
 3. While a program waits, it stands still inside the "open a file" call. That is visible from outside, so HALT sees who it is.
-4. When the same program was at the door of the files that got locked, and wrote enough data to have done it, it is paused.
+4. When the same program was at the door of the files that got locked, wrote enough data to have done it, and is clearly ahead of any other suspect, it is paused.
 
 More in [docs/DESIGN.md](docs/DESIGN.md).
 

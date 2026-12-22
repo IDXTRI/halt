@@ -27,9 +27,12 @@ So: doors. Two other ways were not tested. Event tracing (ETW) needs admin right
 ## 2026-12-22: mistakes that changed the design
 
 - **The wrong program got the evidence.** An unrelated program that happened to be opening files was seen at the doors. Now a visitor must stand still for as long as the door is shut.
-- **Innocent `gzip` and `git` were accused** during a test with a busy PC. Nothing was paused, because tests may only pause their own programs. The 80% rule and the "wrote enough" rule came from this.
+- **Innocent `gzip` and `git` were accused** during a test with a busy PC. Nothing was paused, because tests may only pause their own programs. The rule about being at most doors and the "wrote enough" rule came from this.
 - **A check that sounded right was wrong.** "The real visitor moves the moment the door opens" failed on a busy PC and struck out the real one. It was removed.
-- **1 of 30 attacks got through.** Whoever opened a file *after* it was locked took over the credit. Now a visit counts only while the file is unchanged. After that fix and one more like it, 120 runs in a row were stopped.
+- **Some attacks got through.** First 1 of 30, later 5 of 24 on a very busy PC. Only the last visitor of a file got the evidence, and the antivirus or a bystander often came last. Two small repairs hid the problem in 120 calm runs without solving it. Now every recent visitor is a candidate and the rules choose between them.
+- **Then an innocent program was paused.** It was one of the test's own helpers. With few sightings, chance is enough. So more sightings are needed as soon as anyone else is around, and the accused must be clearly ahead of every rival.
+- **Then a zip tool hid the attacker** in 3 of 5 runs, because both looked equally guilty. The order of the visits separates them.
+- **Lesson:** test on a busy PC and repeat every case. `halt-bench stress` and `halt-bench zip` stay in the project for that.
 
 ## 2026-12-22: smaller choices
 
@@ -38,3 +41,4 @@ So: doors. Two other ways were not tested. Event tracing (ETW) needs admin right
 - **Changed files are restored, and the changed version is kept.** Both mistakes stay repairable.
 - **The page replays a recording.** The real event is over in less than a tenth of a second.
 - **The practice locker takes no folder.** A limit that does not exist as an option cannot be switched off.
+- **Name:** HALT, Halts A Locking Threat. The first two commits use an earlier working name.
