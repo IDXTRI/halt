@@ -27,6 +27,7 @@ public sealed unsafe class Doors(Action<string> knock, Action<string>? passed = 
     }
 
     readonly ConcurrentDictionary<string, Door> _doors = new(StringComparer.OrdinalIgnoreCase);
+    readonly ConcurrentDictionary<string, (long At, int Times)> _again = new(StringComparer.OrdinalIgnoreCase);
     public int Count => _doors.Count;
     public bool Has(string path) => _doors.ContainsKey(path);
 
@@ -75,7 +76,22 @@ public sealed unsafe class Doors(Action<string> knock, Action<string>? passed = 
             d.Port.FreeNativeOverlapped(ov);
             d.Port.Dispose();
         }
-        if (!ours) passed?.Invoke(d.Path);
+        if (ours || passed is null) return;
+        LetThrough(d.Path);
+        passed(d.Path);
+        _again.AddOrUpdate(d.Path, _ => (Environment.TickCount64, 0), (_, a) => (Environment.TickCount64, a.Times));
+    }
+
+    /// <summary>
+    /// Opening the door only wakes the visitor up. On a busy PC that takes a moment, and if the door is back before then,
+    /// the same visitor meets it again, and again. So the first time the door goes back at once, without a gap;
+    /// when it is met again right away, each round leaves a little more time.
+    /// </summary>
+    void LetThrough(string path)
+    {
+        int times = _again.TryGetValue(path, out var a) && Environment.TickCount64 - a.At < 250 ? a.Times + 1 : 0;
+        _again[path] = (Environment.TickCount64, times);
+        if (times > 0) Thread.Sleep(1 << Math.Min(times, 6)); // 2, 4, 8 ... 64 ms
     }
 
     public void Remove(string path) { if (_doors.TryRemove(path, out var d)) Close(d); }

@@ -12,13 +12,13 @@ It is a normal program: no driver, no admin rights, no service. It works beside 
 
 ## What it does, measured
 
-Each test locks 160 made-up files at full speed. Without HALT, all 160 are locked in 146 ms.
+Each test locks 160 made-up files at full speed. Without HALT, all 160 are locked in 126 ms.
 
 | How the files are locked | Stopped | Files locked before the pause | Time to pause | Files back |
 |---|---|---|---|---|
-| Rewritten in place | 10 of 10 | 16 (7 to 30) | 61 ms (50 to 106) | all 160, every run |
-| Locked copy, original deleted | 10 of 10 | 11 (6 to 13) | 55 ms (48 to 115) | all 160, every run |
-| Start and end of each file left alone | 10 of 10 | 11 (7 to 14) | 106 ms (85 to 173) | all 160, every run |
+| Rewritten in place | 10 of 10 | 4 (4 to 16) | 52 ms (38 to 196) | all 160, every run |
+| Locked copy, original deleted | 10 of 10 | 4 (4 to 10) | 53 ms (36 to 91) | all 160, every run |
+| Start and end of each file left alone | 10 of 10 | 6 (6 to 6) | 58 ms (53 to 64) | all 160, every run |
 
 Middle value first, lowest and highest in brackets. The counts come from the practice locker's own journal, not from the guard.
 
@@ -30,8 +30,8 @@ Middle value first, lowest and highest in brackets. The counts come from the pra
 |---|---|
 | Two files a second | paused after 3 of 40 files |
 | A new program for every file | paused after 3 of 80 files |
-| Busy PC: all the ordinary jobs above run beside the attack, 80 files | paused in 103 of 103 runs, usually after 10 or 11 files, 21 at worst; slowest pause 441 ms; nobody else accused |
-| A zip program reading the same files at the same time | the right program was paused in 20 of 20 runs, but late: after 75 of 160 files (8 to 99) |
+| Busy PC: all the ordinary jobs above run beside the attack, 80 files | paused in 176 of 176 runs, usually after 4 or 5 files, 25 at worst; slowest pause 726 ms; nobody else accused |
+| A zip program reading the same files at the same time | the right program was paused in 20 of 20 runs: 14 times after 4 to 9 of 160 files, but 6 times late, after 65 to 111 |
 | Locking slower than the alarm lasts | **not paused** (see below) |
 
 Run it yourself: `halt-bench attack`, `halt-bench normal`, `halt-bench hard`, `halt-bench zip`, `halt-bench stress`. Raw results are in [docs/results](docs/results).
@@ -62,14 +62,14 @@ More in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Try it
 
-You need Windows 11 and the .NET 9 SDK.
+You need Windows 11 and the .NET 10 SDK.
 
 ```powershell
 dotnet build -c Release
 ```
 
 ```powershell
-.\src\Halt\bin\Release\net9.0-windows\halt.exe demo
+.\src\Halt\bin\Release\net10.0-windows\halt.exe demo
 ```
 
 The demo makes its own files, locks them, stops the locker, and opens a page that replays the recording slowly.
@@ -77,7 +77,7 @@ The demo makes its own files, locks them, stops the locker, and opens a page tha
 To watch a folder and only be told:
 
 ```powershell
-.\src\Halt\bin\Release\net9.0-windows\halt.exe watch D:\SomeFolder
+.\src\Halt\bin\Release\net10.0-windows\halt.exe watch D:\SomeFolder
 ```
 
 Add `--pause` to let it pause programs. That option has been tested only on programs the tests started themselves, so try it on a folder of copies first.

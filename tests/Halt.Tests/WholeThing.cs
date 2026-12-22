@@ -9,6 +9,23 @@ public sealed class PracticeLockerTests : IDisposable
 {
     readonly PracticeFolder _f = PracticeFolder.Create(8);
     public void Dispose() => PracticeFolder.Remove();
+
+    [Fact]
+    public void A_start_that_was_cut_off_is_still_recognised_as_ours()
+    {
+        for (int stopAt = 1; stopAt <= 101; stopAt += 50)
+        {
+            PracticeFolder.Remove();
+            using (var making = PracticeRun.StartLocker("create", "--files", "400"))
+            {
+                while (!making.HasExited && !(Directory.Exists(_f.Files) && Directory.EnumerateFiles(_f.Files, "*", SearchOption.AllDirectories).Count() >= stopAt)) Thread.Yield();
+                Assert.False(making.HasExited, "it finished before the test could cut it off");
+                making.Kill(); making.WaitForExit();
+            }
+            PracticeFolder.Remove();
+            Assert.False(Directory.Exists(_f.Root));
+        }
+    }
     string PathOf(int i) => Path.Combine(_f.Files, _f.Items[i].Name);
     static void Cmd(string line) { using var p = Process.Start(new ProcessStartInfo("cmd", "/c " + line) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!; p.WaitForExit(); Assert.Equal(0, p.ExitCode); }
 

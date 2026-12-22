@@ -53,17 +53,17 @@ public sealed unsafe class PracticeFolder
         if (Directory.Exists(root)) Remove();
         Directory.CreateDirectory(Path.Combine(root, "files"));
         RequireRealRoot(root);
-        var items = new List<Item>();
-        for (int i = 0; i < count; i++)
+        var made = Enumerable.Range(0, count).Select(SampleFiles.Make).ToList();
+        var book = new Book(FolderName, Convert.ToHexString(RandomNumberGenerator.GetBytes(32)), made.Select((m, i) => new Item(i, m.Name, m.Bytes.Length, Hash(m.Bytes))).ToList());
+        // The list goes first, so a start that is cut off is still recognisable as ours.
+        File.WriteAllText(Path.Combine(root, "undo.json"), JsonSerializer.Serialize(book, new JsonSerializerOptions { WriteIndented = true }));
+        foreach (var (name, bytes) in made)
         {
-            var (name, bytes) = SampleFiles.Make(i);
             string path = Path.Combine(root, "files", name);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            using (var f = new FileStream(path, FileMode.CreateNew)) f.Write(bytes);
-            items.Add(new Item(i, name, bytes.Length, Hash(bytes)));
+            using var f = new FileStream(path, FileMode.CreateNew);
+            f.Write(bytes);
         }
-        var book = new Book(FolderName, Convert.ToHexString(RandomNumberGenerator.GetBytes(32)), items);
-        File.WriteAllText(Path.Combine(root, "undo.json"), JsonSerializer.Serialize(book, new JsonSerializerOptions { WriteIndented = true }));
         return new PracticeFolder(root, book);
     }
 

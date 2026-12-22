@@ -33,9 +33,11 @@ A program is accused only when all of this is true:
 
 If a rule is not met, HALT waits for more evidence.
 
-"Waiting at the door" means: a thread is inside the open call, it does not move over several looks while the door is shut, and it was not already standing there at an earlier door.
+"Waiting at the door" means: a thread is inside the open call, it does not move over several looks while the door is shut, and it was not already standing there at an earlier door of another file.
 
 Copies of the same program from the same parent count together. That is how a locker that starts a new process for every file is caught.
+
+A door goes back at once after a visitor. If it is met again right away, the visitor may not have got through yet, so each round leaves a little more time: 2, 4, 8, up to 64 ms.
 
 While a program waits, its previous files are judged first. It cannot run ahead of the guard.
 

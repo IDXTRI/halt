@@ -107,6 +107,19 @@ public class DoorTests
         finally { c.Kill(); c.WaitForExit(); }
         Assert.False(Native.InUse(p));
     }
+    [Fact] public void A_visitor_does_not_meet_the_same_door_over_and_over()
+    {
+        using var t = new TempFolder(); string p = t.File("a.txt", "x"); int knocks = 0; Doors? doors = null;
+        using var d = doors = new Doors(_ => { Interlocked.Increment(ref knocks); Thread.Sleep(2); }, path => doors!.Put(path)); // put back at once, as the guard does
+        // On a busy PC a visitor wakes up late. If the door is back before that, the visitor never gets in.
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(1.5));
+        var busy = Enumerable.Range(0, Environment.ProcessorCount).Select(_ => new Thread(() => { while (!stop.IsCancellationRequested) { } }) { IsBackground = true }).ToList();
+        int most = 0, visits = 0;
+        var visitor = new Thread(() => { while (!stop.IsCancellationRequested) { doors.Put(p); Volatile.Write(ref knocks, 0); File.ReadAllText(p); most = Math.Max(most, Volatile.Read(ref knocks)); visits++; } }) { IsBackground = true };
+        busy.ForEach(b => b.Start()); visitor.Start();
+        Assert.True(visitor.Join(20_000), "the visitor never got in"); busy.ForEach(b => b.Join());
+        Assert.True(most <= 12, $"one visit met the door {most} times ({visits} visits)");
+    }
     [Fact] public void Removing_a_door_is_not_a_knock()
     {
         using var t = new TempFolder(); string p = t.File("a.txt", "x"); int knocks = 0; using var doors = new Doors(_ => knocks++);

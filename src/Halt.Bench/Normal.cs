@@ -24,7 +24,7 @@ static class Normal
         new("rewrite-text", "Change a word in every text file", d => Run(d, Environment.ProcessPath!, "job-text", d)),
         new("rename", "Rename every file and move the folders", d => Run(d, $@"{Sys}\cmd.exe", "/c", "ren Letters\\*.txt *.old & ren Photos Pictures & move Study Letters\\")),
         new("git", "Commit, switch branches five times, clean up (git)", GitWork),
-        new("build", "Build a small C# program (dotnet build)", d => { Directory.CreateDirectory(Path.Combine(d, "app")); File.WriteAllText(Path.Combine(d, "app", "app.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework></PropertyGroup></Project>"); File.WriteAllText(Path.Combine(d, "app", "a.cs"), "System.Console.WriteLine(1);"); Run(Path.Combine(d, "app"), Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + @"\dotnet\dotnet.exe", "build", "--nologo", "-v", "q", "-nodeReuse:false", "-p:UseSharedCompilation=false"); }),
+        new("build", "Build a small C# program (dotnet build)", d => { Directory.CreateDirectory(Path.Combine(d, "app")); File.WriteAllText(Path.Combine(d, "app", "app.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>"); File.WriteAllText(Path.Combine(d, "app", "a.cs"), "System.Console.WriteLine(1);"); Run(Path.Combine(d, "app"), Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + @"\dotnet\dotnet.exe", "build", "--nologo", "-v", "q", "-nodeReuse:false", "-p:UseSharedCompilation=false"); }),
     ];
 
     static void GitWork(string d)

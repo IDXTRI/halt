@@ -263,7 +263,7 @@ public sealed class Guard : IDisposable
         Interlocked.Increment(ref Knocks);
         // Whoever opens a file after it was changed is not the one who changed it. Checked while the door is still shut.
         if (!Unchanged(path)) return;
-        var waiting = Visitors(out var all);
+        var waiting = Visitors(path, out var all);
         lock (_gate)
         {
             foreach (var p in waiting)
@@ -291,15 +291,16 @@ public sealed class Guard : IDisposable
         }
     }
 
-    readonly Dictionary<long, uint> _stoodAtOtherDoors = [];
+    readonly Dictionary<long, (uint Switches, string Path)> _stoodAt = [];
 
-    bool StoodElsewhere(Native.Opener o) => _stoodAtOtherDoors.TryGetValue(o.Thread, out uint s) && s == o.Switches;
+    /// <summary>Has not moved since an earlier door on another file. Meeting the same door twice is normal on a busy PC.</summary>
+    bool StoodElsewhere(Native.Opener o, string path) => _stoodAt.TryGetValue(o.Thread, out var s) && s.Switches == o.Switches && !s.Path.Equals(path, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Which programs are waiting at the door that is shut right now? A thread inside "open a file" is not enough:
     /// it must stand still while we hold the door, and it must not have been standing there since before this door.
     /// </summary>
-    List<Native.Proc> Visitors(out Dictionary<int, Native.Proc> all)
+    List<Native.Proc> Visitors(string path, out Dictionary<int, Native.Proc> all)
     {
         List<Native.Opener> standing = [], now = [];
         var clock = Stopwatch.StartNew();
@@ -311,16 +312,16 @@ public sealed class Guard : IDisposable
             all = Native.Processes(now).ToDictionary(p => p.Pid);
             standing.RemoveAll(o => !now.Any(n => n.Thread == o.Thread && n.Switches == o.Switches));
             int programs;
-            lock (_gate) programs = standing.Where(o => !StoodElsewhere(o)).Select(o => o.Program.Pid).Distinct().Count();
+            lock (_gate) programs = standing.Where(o => !StoodElsewhere(o, path)).Select(o => o.Program.Pid).Distinct().Count();
             if (programs == 0 || look >= 3 && programs == 1 || clock.ElapsedMilliseconds > 20) break;
         }
         lock (_gate)
         {
             var still = standing;
-            var fresh = still.Where(o => !StoodElsewhere(o)).ToList();
+            var fresh = still.Where(o => !StoodElsewhere(o, path)).ToList();
             // Somebody who has not moved since an earlier door was never waiting for us. Take back what we noted about them.
             foreach (var o in still.Except(fresh)) _visits.RemoveAll(v => v.Who.Pid == o.Program.Pid && v.Who.Created == o.Program.Created && !fresh.Any(f => f.Program.Pid == v.Who.Pid));
-            foreach (var o in still) _stoodAtOtherDoors[o.Thread] = o.Switches;
+            foreach (var o in fresh) _stoodAt[o.Thread] = (o.Switches, path);
             var programs = fresh.Select(o => o.Program).DistinctBy(p => p.Pid).ToList();
             return programs;
         }
