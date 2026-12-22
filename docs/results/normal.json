@@ -33,7 +33,7 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 134
+    "Knocks": 128
   },
   {
     "test": "git",
@@ -51,7 +51,7 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 212
+    "Knocks": 163
   },
   {
     "test": "gzip-each",
@@ -69,7 +69,7 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 212
+    "Knocks": 139
   },
   {
     "test": "photo-export",
@@ -87,7 +87,7 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 64
+    "Knocks": 48
   },
   {
     "test": "rename",
@@ -105,7 +105,7 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 38
+    "Knocks": 46
   },
   {
     "test": "rewrite-text",
@@ -123,7 +123,7 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 91
+    "Knocks": 76
   },
   {
     "test": "zip",
@@ -141,7 +141,7 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 142
+    "Knocks": 152
   },
   {
     "test": "zip-and-delete",
@@ -159,6 +159,6 @@
     "Accused": 0,
     "Paused": 0,
     "SeenAsLocked": 0,
-    "Knocks": 221
+    "Knocks": 200
   }
 ]

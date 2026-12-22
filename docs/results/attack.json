@@ -3,14 +3,14 @@
     "test": "without the guard",
     "files": 160,
     "locked": 160,
-    "msFirstToLast": 152.9
+    "msFirstToLast": 149.8
   },
   {
     "test": "inplace",
     "run": 1,
     "files": 160,
-    "lockedBeforePause": 39,
-    "msToPause": 219.6,
+    "lockedBeforePause": 22,
+    "msToPause": 87.6,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -23,8 +23,8 @@
     "test": "inplace",
     "run": 2,
     "files": 160,
-    "lockedBeforePause": 16,
-    "msToPause": 59.8,
+    "lockedBeforePause": 15,
+    "msToPause": 66.2,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -37,8 +37,8 @@
     "test": "inplace",
     "run": 3,
     "files": 160,
-    "lockedBeforePause": 16,
-    "msToPause": 57,
+    "lockedBeforePause": 9,
+    "msToPause": 56.6,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -51,8 +51,8 @@
     "test": "inplace",
     "run": 4,
     "files": 160,
-    "lockedBeforePause": 16,
-    "msToPause": 53.4,
+    "lockedBeforePause": 8,
+    "msToPause": 47.9,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -65,8 +65,8 @@
     "test": "inplace",
     "run": 5,
     "files": 160,
-    "lockedBeforePause": 7,
-    "msToPause": 37.2,
+    "lockedBeforePause": 17,
+    "msToPause": 53.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -79,8 +79,8 @@
     "test": "inplace",
     "run": 6,
     "files": 160,
-    "lockedBeforePause": 8,
-    "msToPause": 43.7,
+    "lockedBeforePause": 16,
+    "msToPause": 62.8,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -93,8 +93,8 @@
     "test": "inplace",
     "run": 7,
     "files": 160,
-    "lockedBeforePause": 16,
-    "msToPause": 58,
+    "lockedBeforePause": 8,
+    "msToPause": 65.5,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -107,8 +107,8 @@
     "test": "inplace",
     "run": 8,
     "files": 160,
-    "lockedBeforePause": 13,
-    "msToPause": 48.8,
+    "lockedBeforePause": 8,
+    "msToPause": 51.5,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -121,8 +121,22 @@
     "test": "inplace",
     "run": 9,
     "files": 160,
-    "lockedBeforePause": 10,
-    "msToPause": 42,
+    "lockedBeforePause": 9,
+    "msToPause": 41.5,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "inplace",
+    "run": 10,
+    "files": 160,
+    "lockedBeforePause": 16,
+    "msToPause": 63.4,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -135,8 +149,8 @@
     "test": "copy",
     "run": 1,
     "files": 160,
-    "lockedBeforePause": 12,
-    "msToPause": 73.9,
+    "lockedBeforePause": 10,
+    "msToPause": 52.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -149,8 +163,8 @@
     "test": "copy",
     "run": 2,
     "files": 160,
-    "lockedBeforePause": 7,
-    "msToPause": 66.8,
+    "lockedBeforePause": 5,
+    "msToPause": 52.4,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -161,10 +175,150 @@
   },
   {
     "test": "copy",
+    "run": 3,
+    "files": 160,
+    "lockedBeforePause": 14,
+    "msToPause": 82,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "copy",
+    "run": 4,
+    "files": 160,
+    "lockedBeforePause": 5,
+    "msToPause": 50.8,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "copy",
+    "run": 5,
+    "files": 160,
+    "lockedBeforePause": 11,
+    "msToPause": 51.5,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "copy",
+    "run": 6,
+    "files": 160,
+    "lockedBeforePause": 10,
+    "msToPause": 46,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "copy",
+    "run": 7,
+    "files": 160,
+    "lockedBeforePause": 10,
+    "msToPause": 52.3,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "copy",
+    "run": 8,
+    "files": 160,
+    "lockedBeforePause": 12,
+    "msToPause": 49.8,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "copy",
+    "run": 9,
+    "files": 160,
+    "lockedBeforePause": 15,
+    "msToPause": 78.1,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "copy",
+    "run": 10,
+    "files": 160,
+    "lockedBeforePause": 13,
+    "msToPause": 72.7,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "edges",
+    "run": 1,
+    "files": 160,
+    "lockedBeforePause": 8,
+    "msToPause": 65.9,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "edges",
+    "run": 2,
+    "files": 160,
+    "lockedBeforePause": 8,
+    "msToPause": 70.6,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "edges",
     "run": 3,
     "files": 160,
     "lockedBeforePause": 11,
-    "msToPause": 62,
+    "msToPause": 92.7,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -174,11 +328,11 @@
     ]
   },
   {
-    "test": "copy",
+    "test": "edges",
     "run": 4,
     "files": 160,
-    "lockedBeforePause": 16,
-    "msToPause": 69.2,
+    "lockedBeforePause": 11,
+    "msToPause": 78.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -188,137 +342,11 @@
     ]
   },
   {
-    "test": "copy",
+    "test": "edges",
     "run": 5,
-    "files": 160,
-    "lockedBeforePause": 13,
-    "msToPause": 69,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "copy",
-    "run": 6,
-    "files": 160,
-    "lockedBeforePause": 18,
-    "msToPause": 91.3,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "copy",
-    "run": 7,
-    "files": 160,
-    "lockedBeforePause": 5,
-    "msToPause": 70.7,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "copy",
-    "run": 8,
-    "files": 160,
-    "lockedBeforePause": 23,
-    "msToPause": 88.6,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "copy",
-    "run": 9,
-    "files": 160,
-    "lockedBeforePause": 7,
-    "msToPause": 73.6,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 1,
-    "files": 160,
-    "lockedBeforePause": 14,
-    "msToPause": 124.8,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 2,
     "files": 160,
     "lockedBeforePause": 12,
-    "msToPause": 118.1,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 3,
-    "files": 160,
-    "lockedBeforePause": 14,
-    "msToPause": 122.8,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 4,
-    "files": 160,
-    "lockedBeforePause": 13,
-    "msToPause": 101.4,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 5,
-    "files": 160,
-    "lockedBeforePause": 14,
-    "msToPause": 158.3,
+    "msToPause": 83.1,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,
@@ -330,51 +358,65 @@
   {
     "test": "edges",
     "run": 6,
+    "files": 160,
+    "lockedBeforePause": 11,
+    "msToPause": 95.1,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "edges",
+    "run": 7,
+    "files": 160,
+    "lockedBeforePause": 11,
+    "msToPause": 66,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "edges",
+    "run": 8,
+    "files": 160,
+    "lockedBeforePause": 11,
+    "msToPause": 106.3,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "edges",
+    "run": 9,
+    "files": 160,
+    "lockedBeforePause": 27,
+    "msToPause": 123.7,
+    "paused": 1,
+    "intactWhilePaused": 160,
+    "intactAtEnd": 160,
+    "intactAfterAsking": 160,
+    "accused": [
+      "makbah-practice.exe"
+    ]
+  },
+  {
+    "test": "edges",
+    "run": 10,
     "files": 160,
     "lockedBeforePause": 8,
-    "msToPause": 68.2,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 7,
-    "files": 160,
-    "lockedBeforePause": 12,
-    "msToPause": 115.8,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 8,
-    "files": 160,
-    "lockedBeforePause": 13,
-    "msToPause": 90.5,
-    "paused": 1,
-    "intactWhilePaused": 160,
-    "intactAtEnd": 160,
-    "intactAfterAsking": 160,
-    "accused": [
-      "makbah-practice.exe"
-    ]
-  },
-  {
-    "test": "edges",
-    "run": 9,
-    "files": 160,
-    "lockedBeforePause": 12,
-    "msToPause": 106.1,
+    "msToPause": 75,
     "paused": 1,
     "intactWhilePaused": 160,
     "intactAtEnd": 160,

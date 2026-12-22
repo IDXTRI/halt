@@ -248,6 +248,8 @@ public sealed class Guard : IDisposable
         if (_stopped || !AlarmOn) return;
         var clock = Stopwatch.StartNew();
         Interlocked.Increment(ref Knocks);
+        // Whoever opens a file after it was changed is not the one who changed it. Checked while the door is still shut.
+        if (!Unchanged(path)) return;
         var waiting = Visitors(out var all);
         var visits = new List<Visit>();
         lock (_gate)
@@ -256,7 +258,8 @@ public sealed class Guard : IDisposable
             {
                 var who = new Who(p.Pid, p.Created);
                 _writtenAtFirstVisit.TryAdd(who, p.WriteBytes);
-                var v = new Visit(path, who, $"{p.Name}|{p.ParentPid}");
+                // The file was unchanged when they knocked. If it is locked by now, this visit is the reason.
+                var v = new Visit(path, who, $"{p.Name}|{p.ParentPid}") { Locked = _locked.Contains(path) };
                 _visits.Add(v); visits.Add(v);
             }
             if (visits.Count > 0) _lastVisit[path] = visits;
@@ -314,6 +317,9 @@ public sealed class Guard : IDisposable
         }
     }
 
+    /// <summary>Same size and time as the safe copy. Reads only the file's label, so it never knocks on a door.</summary>
+    bool Unchanged(string path) => Vault.Get(path) is { } was && new FileInfo(path) is { Exists: true } f && f.Length == was.Shape.Size && f.LastWriteTimeUtc == was.Modified;
+
     /// <summary>Has this earlier file been dealt with? Unchanged files are; changed ones are looked at now.</summary>
     bool Settled(string path)
     {
@@ -339,7 +345,7 @@ public sealed class Guard : IDisposable
         if (!AlarmOn || _stopped) return;
         lock (_gate) if (_locked.Contains(path) || _missing.ContainsKey(path)) return;
         // A door belongs on a healthy file only. If this one changed, the change is being looked at already.
-        if (Vault.Get(path) is not { } was || new FileInfo(path) is not { Exists: true } f || f.Length != was.Shape.Size || f.LastWriteTimeUtc != was.Modified) return;
+        if (!Unchanged(path)) return;
         if (_doors.Put(path) || tries > 20) return;
         Task.Delay(10).ContinueWith(_ => Queue(() => PutBack(path, tries + 1)));
     }
@@ -371,7 +377,7 @@ public sealed class Guard : IDisposable
                 // Many visits to one file are still one file.
                 var mine = _visits.Where(v => v.Group == group).GroupBy(v => v.Path, StringComparer.OrdinalIgnoreCase)
                     .Select(g => g.FirstOrDefault(v => v.Locked) ?? g.Last()).ToList();
-                int locked = mine.Count(v => v.Locked), others = mine.Count(v => !v.Locked);
+                int locked = mine.Count(v => v.Locked), others = mine.Count(v => !v.Locked && Unchanged(v.Path)); // changed in a way we cannot read: counts neither way
                 if (locked < _o.WitnessedNeeded) return;
                 // A program that mostly just reads (a zip tool, say) leaves files healthy behind it. The file it waits for now does not count yet.
                 if (locked < 0.7 * (locked + Math.Max(0, others - 1))) return;

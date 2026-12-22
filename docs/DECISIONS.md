@@ -1,0 +1,40 @@
+# Decisions
+
+## 2026-12-22: what already exists
+
+| Tool | What it does | Difference |
+|---|---|---|
+| [Controlled Folder Access](https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview) (Windows) | Only trusted programs may change protected folders | It decides by *who you are*, so new honest programs can be blocked until you allow them. Makbah decides by *what you do*. The two work together |
+| [ThreatDown rollback](https://www.threatdown.com/blog/faq-how-does-malwarebytes-ransomware-rollback-work/) (commercial) | A kernel driver copies each file before it changes | Stronger, but needs a driver. Makbah copies ahead of time |
+| [RansomWhere?](https://objective-see.org/products/ransomwhere.html) (macOS) | Pauses a program that quickly makes encrypted files, and asks the user | The closest relative. It is for macOS |
+| [RansomWatch](https://github.com/RafWu/RansomWatch) | Detects ransomware on Windows with a minifilter driver | Needs a driver |
+| [PurrsomWatch](https://github.com/buu-huu/purrsom-watch) | Watches decoy files, without a driver | Its page does not say how it finds the program |
+
+This was a quick look at web pages, not a test of these products. Makbah does not replace any of them. What it adds is a way to name the program without a driver, with the numbers and the misses written down.
+
+## 2026-12-22: how to find the program without a driver
+
+Three ways were tried on this PC, each with a program rewriting files as fast as it could:
+
+| Way | Result |
+|---|---|
+| Ask "who has this file open?" after each change | 0 of 200 files. The program has always closed it already |
+| Look again and again at the files each busy program has open | 0 or 1 of 200 for 4 KB files, 15 to 28 of 200 for 1 MB files |
+| Hold the file with an oplock and see who is stuck | 60 of 60 |
+
+So: doors. Two other ways were not tested. Event tracing (ETW) needs admin rights. The Cloud Files API reports the program, but only for files turned into cloud placeholders, which changes the user's files.
+
+## 2026-12-22: mistakes that changed the design
+
+- **The wrong program got the evidence.** An unrelated program that happened to be opening files was seen at the doors. Now a visitor must stand still for as long as the door is shut.
+- **Innocent `gzip` and `git` were accused** during a test with a busy PC. Nothing was paused, because tests may only pause their own programs. The 80% rule and the "wrote enough" rule came from this.
+- **A check that sounded right was wrong.** "The real visitor moves the moment the door opens" failed on a busy PC and struck out the real one. It was removed.
+- **1 of 30 attacks got through.** Whoever opened a file *after* it was locked took over the credit. Now a visit counts only while the file is unchanged. After that fix and one more like it, 120 runs in a row were stopped.
+
+## 2026-12-22: smaller choices
+
+- **C# and .NET 9**, because the SDK was already installed. Microsoft's support for .NET 9 ended in November 2026, so moving to .NET 10 is the first follow-up.
+- **Tell only by default.** Pausing the wrong program can lose work, so the user has to ask for it.
+- **Changed files are restored, and the changed version is kept.** Both mistakes stay repairable.
+- **The page replays a recording.** The real event is over in less than a tenth of a second.
+- **The practice locker takes no folder.** A limit that does not exist as an option cannot be switched off.
