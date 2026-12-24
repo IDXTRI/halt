@@ -38,6 +38,7 @@ Run it yourself: `halt-bench attack`, `halt-bench normal`, `halt-bench hard`, `h
 
 ## What it misses
 
+- **About 1 attack in 100 on a very busy PC.** A later test of this version, with other programs keeping the PC busy, missed 1 of 102 attacks, although the 176 runs above had none. After that miss, `restore` brought back 72 of 80 files. The cause is not known yet.
 - **Very slow locking.** The alarm lasts two minutes after each locked file. A program that waits longer than that between files is reported but not paused. The safe copies are kept, so the files can still be restored: 10 of 10 in the test, which used a one-second alarm to stay short.
 - **Some files are always reached first.** HALT reacts, it does not prevent. It needs three locked files before it pauses anything, and more when other programs are using the same files.
 - **Programs running as administrator.** Windows does not let a normal program look into or pause them. Not tested.
